@@ -1,4 +1,4 @@
-# Eternal Sonata Reprise: native PS5 port
+# Eternal Sonata Reprise: PS5 port
 
 A native PlayStation 5 build of [EternalSonataReprise](https://github.com/birabittoh/EternalSonataReprise),
 the static recompilation of the Xbox 360 game. It is for a jailbroken PS5 that runs homebrew through
