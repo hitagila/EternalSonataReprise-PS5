@@ -1,0 +1,71 @@
+0x8202B8A8
+[JPN]
+0	データを正常に読み込みました。
+1	アンロックキーの読み込みに失敗しました。
+2	アンロックキーの読み込みに失敗しました。
+3	アンロックキーのデータがありませんでした。
+4	セーブデータに\nアクセスできなくなりました。
+5	予期しないエラーが発生しました。\n読み込みを終了します。
+6	アンロックキーを確認できません。
+7	アンロックキーのチェック中です…。\nゲームを終了しないでください。\n
+8	
+[USA]
+0	Loaded data
+1	Failed to read Unlock Key
+2	Failed to read Unlock Key
+3	Data for Unlock Key could not be found
+4	The save data can no longer\nbe accessed.
+5	An unexpected error has occurred\nUnable to load data
+6	Unable to check the Unlock Key.
+7	Checking Unlock Key.\nPlease do not close the game.\n
+8	
+[GBR]
+0	Loaded data
+1	Failed to read Unlock Key
+2	Failed to read Unlock Key
+3	Data for Unlock Key could not be found
+4	The save data can no longer\nbe accessed.
+5	An unexpected error has occurred\nUnable to load data
+6	Unable to check the Unlock Key.
+7	Checking Unlock Key.\nPlease do not close the game.\n
+8	
+[FRA]
+0	Données chargées
+1	Impossible de lire la clé de déblocage.
+2	Impossible de lire la clé de déblocage.
+3	Données de clé de déblocage introuvables.
+4	Les données de sauvegarde ne sont\nplus accessibles.
+5	Erreur inattendue. Chargement des\ndonnées impossible.
+6	Impossible de vérifier la clé de déblocage.
+7	Vérification de clé de déblocage.\nNe pas fermer le jeu.\n
+8	
+[ITA]
+0	Dati caricati.
+1	Lettura chiave di attivazione fallita.
+2	Lettura chiave di attivazione fallita.
+3	Impossibile trovare dati per chiave di attivazione.
+4	I dati di salvataggio non sono\npiù accessibili.
+5	Si è verificato un errore imprevisto.\nImpossibile caricare i dati.
+6	Impossibile verificare la chiave di attivazione.
+7	Verifica chiave di attivazione.\nNon chiudere il gioco.\n
+8	
+[DEU]
+0	Daten wurden geladen.
+1	Freischalt-Code konnte nicht gelesen werden.
+2	Freischalt-Code konnte nicht gelesen werden.
+3	Daten für Freischalt-Code nicht gefunden.
+4	Auf die Speicherdaten kann nicht\nmehr zugegriffen werden.
+5	Ein unerwarteter Fehler ist aufgetreten.\nDaten können nicht geladen werden.
+6	Freischalt-Code kann nicht überprüft werden.
+7	Freischalt-Code wird überprüft.\nBitte das Spiel nicht beenden.\n
+8	
+[ESP]
+0	Datos cargados.
+1	No se pudo leer la clave de desbloqueo.
+2	No se pudo leer la clave de desbloqueo.
+3	No se encontraron datos para la clave de desbloqueo.
+4	Ya no se puede acceder a los\ndatos guardados.
+5	Se ha producido un error inesperado.\nNo se pueden cargar los datos.
+6	No se pudo comprobar la clave de desbloqueo.
+7	Comprobando clave de desbloqueo.\nNo cierres el juego.\n
+8	

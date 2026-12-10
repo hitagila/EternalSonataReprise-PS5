@@ -1,0 +1,164 @@
+#!/usr/bin/env bash
+# Eternal Sonata Reprise PS5 port - links a native PS5 title executable.
+#
+# CMake's link rule for executables (cmake/ps5-title.toolchain.cmake) calls:
+#
+#   ps5-title-link <objects and archives...> -o <out.elf> [-lfoo] [-Wl,...]
+#
+# It links the way PS5_Vulkan's own titles do, which run on the console:
+# PS5_Vulkan's CRT and PIE linker script, RADV linked statically (with its
+# libc wrappers), lld 22 for -z nodynamic-undefined-weak, then PS5_Vulkan's
+# ps5-native-tool turns the ELF into a title image and fake-signs it.
+#
+# Results: <out.elf> (the title ELF before signing) and eboot.bin next to it.
+set -euo pipefail
+here=$(cd -- "$(dirname -- "$0")" && pwd)
+deps=$(cd -- "$here/../../deps" && pwd)
+pv="$deps/PS5_Vulkan"
+sdk_root=${ES_PS5_SDK:-$pv/.deps/native/ps5-payload-sdk}  # see ps5-clang
+archive=${RADV_ARCHIVE:-$pv/.deps/native/radv-release/lib/libvulkan_radeon.ps5.a}
+native="$pv/tooling/native"
+tool="$pv/build/host/ps5-native-tool"
+export LLVM_CONFIG=${LLVM_CONFIG:-/usr/bin/llvm-config-18}
+export PS5_PAYLOAD_SDK="$sdk_root"   # for prospero-lld and the RADV recipe
+
+out=""
+inputs=()
+extra=()
+while (($#)); do
+    case $1 in
+        -o) out=$2; shift 2 ;;
+        -o*) out=${1#-o}; shift ;;
+        # The libc, libc++, threads, rt and dl are part of the recipe below.
+        -lpthread|-lrt|-ldl|-lm|-lc|-lstdc++|-lc++|-pthread) shift ;;
+        -Wl,*)
+            IFS=, read -ra parts <<< "${1#-Wl,}"; shift
+            # A PS5 executable may export nothing (the converter refuses it),
+            # and has no rpath: drop CMake's ENABLE_EXPORTS and $ORIGIN.
+            for ((i = 0; i < ${#parts[@]}; i++)); do
+                case ${parts[i]} in
+                    --export-dynamic|-E) ;;
+                    -rpath|-rpath-link) i=$((i + 1)) ;;
+                    -rpath=*|--rpath=*|-rpath-link=*) ;;
+                    *) extra+=("${parts[i]}") ;;
+                esac
+            done ;;
+        -l*|-L*) extra+=("$1"); shift ;;
+        -*) shift ;;  # compiler-driver flags (-O2, -fPIC, ...) mean nothing to lld
+        *) inputs+=("$1"); shift ;;
+    esac
+done
+[[ -n $out ]] || { echo "ps5-title-link: no -o given" >&2; exit 2; }
+[[ -x $tool ]] || { echo "ps5-title-link: $tool missing (run build.sh setup)" >&2; exit 2; }
+
+work="$out.d"
+mkdir -p "$work/obj" "$work/stubs"
+cc() { "$here/ps5-clang++" "$@"; }
+
+# The CRT and C++ runtime glue every PS5_Vulkan title uses.
+for unit in app_crt app_cpp_runtime; do
+    if [[ ! -f $work/obj/$unit.o || $native/$unit.cpp -nt $work/obj/$unit.o ]]; then
+        cc -std=c++20 -O2 -fno-exceptions -fno-rtti -ffunction-sections -fdata-sections \
+            -c "$native/$unit.cpp" -o "$work/obj/$unit.o"
+    fi
+done
+# libc functions the PS5's libc.prx lacks (ps5_libc_compat.c).
+if [[ ! -f $work/obj/libc_compat.o || $here/ps5_libc_compat.c -nt $work/obj/libc_compat.o ]]; then
+    "$here/ps5-clang" -std=c11 -O2 -ffunction-sections -fdata-sections \
+        -c "$here/ps5_libc_compat.c" -o "$work/obj/libc_compat.o"
+fi
+# Relative paths made absolute (ps5_path_wrap.c): the kernel refuses them.
+if [[ ! -f $work/obj/path_wrap.o || $here/ps5_path_wrap.c -nt $work/obj/path_wrap.o ]]; then
+    "$here/ps5-clang" -std=c11 -O2 -ffunction-sections -fdata-sections \
+        -c "$here/ps5_path_wrap.c" -o "$work/obj/path_wrap.o"
+fi
+# Clocks from the TSC instead of a system call each (ps5_clock_wrap.c).
+if [[ ! -f $work/obj/clock_wrap.o || $here/ps5_clock_wrap.c -nt $work/obj/clock_wrap.o ]]; then
+    "$here/ps5-clang" -std=c11 -O2 -ffunction-sections -fdata-sections \
+        -c "$here/ps5_clock_wrap.c" -o "$work/obj/clock_wrap.o"
+fi
+path_wraps=(--wrap=clock_gettime --wrap=gettimeofday --wrap=sceAgcSuspendPoint)
+for fn in chdir getcwd open creat fopen freopen stat lstat mkdir rmdir unlink remove \
+          rename chmod truncate utimes realpath; do
+    path_wraps+=(--wrap="$fn")
+done
+# AGC comes from system modules; these link stubs only name the imports.
+stub() {
+    local library=$1 source=$2
+    [[ -f $work/stubs/$library.so ]] && return
+    "$here/ps5-clang" -std=c11 -O2 -fPIC -c "$pv/$source" -o "$work/obj/${library}_stub.o"
+    "$sdk_root/bin/prospero-lld" --shared -soname "${library}.prx" \
+        -o "$work/stubs/${library}.so" "$work/obj/${library}_stub.o"
+}
+stub libSceAgc vendor/ps5/sdk/stubs/agc_canary_link_stub.c
+stub libSceAgcDriver vendor/ps5/sdk/stubs/agc_driver_canary_link_stub.c
+
+export PS5_CLANG=${PS5_CLANG:-clang-18}
+# shellcheck source=/dev/null
+source "$pv/tools/radv-link.sh"
+radv_link_recipe "$pv" "$sdk_root" "$archive" || exit 2
+
+# The system does not load libScePosixForWebKit or libkernel_sys for a title,
+# so whatever a title took from them was a null pointer (isatty and link
+# crashed the first game runs, 2026-12-08). Leave their stubs out: such a
+# function is then undefined at link time and belongs in ps5_libc_compat.c.
+sdk_libs=()
+for lib in "$sdk_root"/target/lib/*.so; do
+    case $(basename -- "$lib") in
+        libScePosixForWebKit.so|libkernel_sys.so) ;;
+        *) sdk_libs+=("$lib") ;;
+    esac
+done
+# lld 18 lacks -z nodynamic-undefined-weak, so this link uses lld 22: Mesa's
+# dispatch tables refer weakly to entry points a driver may not have, and those
+# must stay null rather than become imports the title converter cannot place.
+LLVM_CONFIG=/usr/bin/llvm-config-22 "$sdk_root/bin/prospero-lld" \
+    "${radv_linker_script[@]}" --eh-frame-hdr "${radv_link_flags[@]}" \
+    -z nodynamic-undefined-weak "${path_wraps[@]}" \
+    --version-script "$native/app-symbols.map" --exclude-libs=ALL \
+    -e _start -o "$work/llvm-pie.elf" \
+    "$work/obj/app_crt.o" "$work/obj/app_cpp_runtime.o" "$work/obj/libc_compat.o" "$work/obj/path_wrap.o" "$work/obj/clock_wrap.o" \
+    --start-group "${inputs[@]}" --end-group \
+    "${extra[@]}" \
+    "$work/stubs/libSceAgc.so" "$work/stubs/libSceAgcDriver.so" \
+    "${radv_link_inputs[@]}" \
+    --as-needed "${sdk_libs[@]}"
+
+# Layout checks before anything reaches the console. A title the kernel
+# cannot map fails with EXECFAIL 12, and on 13.60 that took SceSysCore (and
+# the whole console) down with it (2026-12-08, -mcmodel=large build).
+readelf=/usr/bin/llvm-readelf-22
+large=$("$readelf" -S -W "$work/llvm-pie.elf" | grep -cE ' \.l(text|data|bss|rodata)[. ]' || true)
+if ((large > 0)); then
+    echo "ps5-title-link: $large large-code-model sections (.ltext/.ldata/.lbss/.lrodata);" \
+         "build with -mcmodel=small" >&2
+    exit 2
+fi
+check_loads() {  # every PT_LOAD: W and E never together, E only on the first
+    "$readelf" -l -W "$1" | gawk -v f="$1" '
+        $1 == "LOAD" {
+            n++; flags = ""
+            for (i = 7; i <= NF - 1; i++) flags = flags $i
+            if (flags ~ /W/ && flags ~ /E/) { print f ": writable+executable LOAD " n; bad = 1 }
+            if (flags ~ /E/ && n != 1) { print f ": executable LOAD " n " is not the first"; bad = 1 }
+            if (n > 1 && strtonum($3) < end) { print f ": LOAD " n " overlaps the one before"; bad = 1 }
+            end = strtonum($3) + strtonum($6)
+        }
+        END { exit bad }' >&2
+}
+check_loads "$work/llvm-pie.elf" || exit 2
+
+"$tool" link --in "$work/llvm-pie.elf" --out "$out" \
+    --stub-dir "$sdk_root/target/lib" --stub "$work/stubs/libSceAgc.so" \
+    --stub "$work/stubs/libSceAgcDriver.so" --module-sdk 0x02000009 \
+    --companion-sdk 0x08050001 --file-name eboot.elf
+# The converter rewrites the program headers; make sure its first (code)
+# segment is still exactly lld's, and that nothing overlaps.
+code_size() { "$readelf" -l -W "$1" | awk '$1 == "LOAD" { print $6; exit }'; }
+if [[ $(code_size "$work/llvm-pie.elf") != "$(code_size "$out")" ]]; then
+    echo "ps5-title-link: converter changed the code segment size" \
+         "($(code_size "$work/llvm-pie.elf") -> $(code_size "$out"))" >&2
+    exit 2
+fi
+check_loads "$out" || exit 2
+"$tool" self --sign --in "$out" --out "$(dirname -- "$out")/eboot.bin" --magic 0x1D3D154F

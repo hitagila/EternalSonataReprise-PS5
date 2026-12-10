@@ -1,0 +1,14 @@
+# Build output
+/port/out/
+/port/dist/
+/port/logs/
+
+__pycache__/
+
+# Host ReXGlue SDK (scripts/download-sdk.py)
+/rexglue-sdk-bin/
+
+# Your game files: never committed
+/EternalSonataReprise/assets/
+*.xex
+*.iso

@@ -1,0 +1,34 @@
+# Guest logic that only works when the frame step is a whole animation frame.
+
+# Arms Viola's bow sight, which retail gates on an exact equality against
+# animation frame 30.0; without it the aim crosshair is never positioned.
+[[midasm_hook]]
+address = 0x821CE6D8
+name = "EternalSonataBowSightArm"
+registers = ["f31"]
+jump_address_on_true = 0x821CE6E0
+
+# Beat's battle camera shutter, gated on an exact equality against motion
+# frame 118.0; without it battle photographs never reach the album.
+[[midasm_hook]]
+address = 0x82193948
+name = "EternalSonataBattlePhotoShutter"
+registers = ["f31"]
+
+# Baked effect colour tables, sampled on animation frame starts like stock 30
+# fps so loops that fade out their last frame stop flickering.
+[[midasm_hook]]
+address = 0x820C7180
+name = "EffectBakedTimeParticle"
+registers = ["f0", "r31"]
+[[midasm_hook]]
+address = 0x820D3BC4
+name = "EffectBakedTime2D"
+registers = ["f0", "r30"]
+
+# Scene node move-to-point: arrive within a stock 30 fps step, or walkers held
+# short of their mark never finish and the event script waiting on them hangs.
+[[midasm_hook]]
+address = 0x82181C9C
+name = "FieldMoveArrival"
+registers = ["f31", "f0"]

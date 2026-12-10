@@ -1,0 +1,12 @@
+#!/usr/bin/env bash
+# Runs meson with LLVM 20 as the build machine's LLVM. RADV's host-only
+# OpenCL tools need LLVM, Clang, libclc and the SPIR-V LLVM translator of one
+# version, and the translator stops at 20 on Ubuntu 24.04; without this meson
+# picks the newest llvm-config it finds (22). Used as MESON by setup.sh.
+here=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)
+meson=$HOME/.local/bin/meson
+if [[ ${1:-} == setup ]]; then
+    shift
+    exec "$meson" setup --native-file "$here/llvm20-native.ini" "$@"
+fi
+exec "$meson" "$@"

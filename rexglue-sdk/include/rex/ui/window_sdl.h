@@ -1,0 +1,112 @@
+/**
+ * @file        ui/window_sdl.h
+ * @brief       SDL3 implementation of the Window abstraction
+ *
+ * @copyright   Copyright (c) 2026 Tom Clay <tomc@tctechstuff.com>
+ *              All rights reserved.
+ *
+ * @license     BSD 3-Clause License
+ *              See LICENSE file in the project root for full license text.
+ *
+ * @remarks     Derived from Xenia's window_win.cc (Ben Vanik, 2020).
+ */
+
+#pragma once
+
+#include <atomic>
+#include <cstdint>
+#include <memory>
+#include <string_view>
+#include <vector>
+
+#include <SDL3/SDL.h>
+
+#include <rex/ui/window.h>
+#include <rex/ui/windowed_app_context_sdl.h>
+
+namespace rex::ui {
+
+class WindowSDL final : public Window {
+ public:
+  WindowSDL(WindowedAppContext& app_context, const std::string_view title,
+            uint32_t desired_logical_width, uint32_t desired_logical_height);
+  ~WindowSDL() override;
+
+  void* GetNativeWindowHandle() const override;
+  void* GetSDLWindowHandle() const override { return sdl_window_; }
+  void Hide() override;
+  bool SetRelativeMouseMode(bool enable) override;
+  bool WarpMouseToCenter(int32_t& x_out, int32_t& y_out) override;
+  std::string GetClipboardText() override;
+  void SetClipboardText(const std::string& text) override;
+  uint32_t GetDesktopDisplayHeight() const override;
+
+  // Called by SDLWindowedAppContext on the UI thread.
+  void HandleWindowEvent(SDL_Event& event);
+  void HandleKeyEvent(SDL_Event& event);
+  void HandleTextInputEvent(SDL_Event& event);
+  void HandleMouseEvent(SDL_Event& event);
+  void HandleTouchEvent(SDL_Event& event);
+  // Android destroys the window surface when the app is backgrounded (which
+  // includes anything taking window focus, such as a dialog) and hands out a
+  // new one on resume. Nothing else reattaches the presenter to it.
+  void HandleLifecycleEvent(bool entering_foreground);
+  void HandleDropEvent(SDL_Event& event);
+  void HandlePaintEvent();
+
+ protected:
+  uint32_t GetLatestDpiImpl() const override;
+
+  bool OpenImpl() override;
+  void RequestCloseImpl() override;
+
+  void ApplyNewFullscreen() override;
+  void ApplyNewTitle() override;
+  void ApplyNewMouseCapture() override;
+  void ApplyNewMouseRelease() override;
+  void ApplyNewCursorVisibility(CursorVisibility old_cursor_visibility) override;
+  void ApplyNewTextInputActive() override;
+  void FocusImpl() override;
+
+  void LoadAndApplyIcon(const void* buffer, size_t size,
+                        bool can_apply_state_in_current_phase) override;
+
+  std::unique_ptr<Surface> CreateSurfaceImpl(Surface::TypeFlags allowed_types) override;
+  void RequestPaintImpl() override;
+
+ private:
+  SDLWindowedAppContext& sdl_app_context() const {
+    return static_cast<SDLWindowedAppContext&>(app_context());
+  }
+
+  // Performs the common close choreography (OnBeforeClose, native destroy,
+  // OnAfterClose). Used by both RequestCloseImpl and the close-requested
+  // event handler.
+  void PerformClose();
+  void DestroySDLWindow();
+
+  void ApplyCursorVisibilityNow();
+  void ApplyTextInputActiveNow();
+  void RearmCursorAutoHideTimer();
+
+  // Ratio between SDL window coordinates and the physical pixels listeners
+  // expect. Never zero.
+  float GetPixelDensity() const;
+
+  // Decodes icon_data_ (if any) and applies it to sdl_window_ via
+  // SDL_SetWindowIcon. No-op if sdl_window_ doesn't exist yet or icon_data_
+  // is empty.
+  void ApplyIconNow();
+
+  SDL_Window* sdl_window_ = nullptr;
+  SDL_WindowID sdl_window_id_ = 0;
+  std::atomic<bool> paint_pending_{false};
+  // Auto-hide cursor bookkeeping (CursorVisibility::kAutoHidden).
+  SDL_TimerID cursor_hide_timer_ = 0;
+  // Raw encoded image bytes (e.g. PNG) from the last LoadAndApplyIcon call,
+  // kept so the icon can be (re)applied once the native window exists (see
+  // OpenImpl and the "Icon" contract on Window::OpenImpl).
+  std::vector<uint8_t> icon_data_;
+};
+
+}  // namespace rex::ui

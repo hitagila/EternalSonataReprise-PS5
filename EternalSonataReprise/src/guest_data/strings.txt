@@ -1,0 +1,1372 @@
+0x82001108	[XAPI RETURN VALUE] %d\n
+0x82001120	\\SaveMeta.xbx
+0x82001134	\\TitleMeta.xbx
+0x82001148	\\TitleImage.xbx
+0x8200115C	\\SaveImage.xbx
+0x82001170	\\ContentMeta.xbx
+0x820011A8	*
+0x820011B0	$C\\*
+0x820011BC	$C\\
+0x82001484	^;FMT
+0x820014A0	ERR[D3D]: Unanticipated CPU_INTERRUPT.  Sign of a corrupt command buffer?\n
+0x820017A8	unnamed.pix2
+0x820017B8	\nThe PIX capture is now saved to xe:\\pix\\crashdump.pix2.  Please power cycle your\ndevkit and use the 'Open Crash Dump' option from the PIX File menu to load the file\nfor postmortem debugging.\n\n
+0x8200187C	PIX!Gpu
+0x82001884	crashdump.pix2
+0x82001894	PIX Trace Capture Begin.\n
+0x820018B0	PIX Trace Capture End.\n
+0x820018C8	PIX!Trace
+0x820018D4	PIX!OK %ld
+0x820018E0	PIX!NO
+0x820018E8	PIX!OK
+0x820018F0	e:\\xbperfview.cap
+0x82001E30	D3D: XBMovie initialization failed so no captures may be performed.\n
+0x82001E78	D3D: GPU initialization (HSIO training) has failed so no graphics will render.\n
+0x8200363C	{BeginCapture}
+0x8200364C	{EndCaptureFileCreation}
+0x82003668	{BeginCaptureFileCreation}
+0x82003684	{LimitCaptureSize}
+0x82003698	{Version}
+0x820036A4	{Disconnect}
+0x820036B4	{Connect}
+0x820036DC	D3D: Unable to create movie capture file segment %s.\n
+0x82003714	%d%s
+0x8200371C	xbmovie
+0x82003724	D3D: Unable to mount partition %s.\n
+0x82003748	D3D: Invalid partition specified for capture file.\n
+0x8200377C	%s 0x%08X
+0x82003788	PIX!{CaptureFileCreationEnded}
+0x820037A8	VGT_DEBUG
+0x820037B4	PA_SU_DEBUG
+0x820037C0	PA_SC_DEBUG
+0x820037CC	RBBM DEBUG
+0x820037D8	CP DEBUG
+0x820037E4	PTR_BUFF_STATUS 0xAc24
+0x820037FC	PIX_TB_STATUS 0x9c24
+0x82003814	VTX_TB_STATUS 0x8C24
+0x8200382C	RB_DEBUG_0
+0x82003838	TPC_CNTL_STATUS
+0x82003848	TP3_CNTL_STATUS
+0x82003858	TP2_CNTL_STATUS
+0x82003868	TP1_CNTL_STATUS
+0x82003878	TP0_CNTL_STATUS
+0x82003888	TC_CNTL_STATUS
+0x82003898	PA_SU_CNTL_STATUS
+0x820038AC	PA_SC_CNTL_STATUS
+0x820038C0	PA_CL_CNTL_STATUS
+0x820038D4	VC_CNTL_STATUS
+0x820038E4	VGT_CNTL_STATUS
+0x820038F4	CP_MEQ_STAT
+0x82003900	CP_MEQ_AVAIL
+0x82003910	CP_CSQ_IB2_STAT
+0x82003920	CP_CSQ_IB1_STAT
+0x82003930	CP_CSQ_RB_STAT
+0x82003940	CP_CSQ_AVAIL
+0x82003950	CP_DEBUG
+0x8200395C	CP_STAT
+0x82003964	CP_IB2_BUFSZ
+0x82003974	CP_IB2_BASE
+0x82003980	CP_IB1_BUFSZ
+0x82003990	CP_IB1_BASE
+0x8200399C	CP_RB_WPTR
+0x820039A8	CP_RB_RPTR
+0x820039B4	CP_RB_BASE
+0x820039E0	RBBM
+0x820039F0	%s 0x%02x: 
+0x820039FC	%08x 
+0x82003A08	   %25s: 0x%08x\n
+0x82003A20	CPU Synchronization
+0x82003A38	   %25s: 0x%08x (
+0x82003A4C	RBBM_STATUS
+0x82003A58	        0x%x 0x%x\n
+0x82003A70	    Could the contents have become corrupted?  The list of indirect\n    buffer physical addresses and dword counts are as follows:\n
+0x82003AF8	    It was a growable command buffer with its D3DALLOCATECALLBACK routine\n    at address 0x%x and a callback context of 0x%x.\n
+0x82003B78	\n  o The GPU appears to have hung while executing the command buffer\n    represented by the D3DCommandBuffer structure at address 0x%x.\n
+0x82003C08	\nThe GPU state doesn't match any recognized hangs.  Please send a repro\nscenario to xboxds@xbox.com so that we can supply a workaround.\n
+0x82003C98	\nIf your hang didn't occur for the above reason, please send a repro\nscenario to xboxds@xbox.com so that we can supply a workaround.\n
+0x82003D20	    If you hit this hang more than once we recommend using\n    D3DCREATE_CLIPPER_MODE_1 to implement a safe workaround which\n    comes at a slight clipper performance cost.\n
+0x82003DD0	\n  o The hang may have occurred because of a known hardware bug\n    in the clipper.  The bug is timing dependent and very rare.\n
+0x82003E58	    on a draw call doesn't properly match the primitive type (e.g.,\n    by calling DrawVertices using D3DPT_TRILIST with a vertex\n    count of 4).\n
+0x82003EF0	\n  o The hang may have occurred because a partial primitive was\n    rendered.  A partial primitive occurs when the vertex count\n
+0x82003F74	It's still running on processor mask 0x%x.\n
+0x82003FA0	It appears that a callback routine invoked by InsertCallback never\nreturned.  The callback routine is at address 0x%x and was passed\na context value of 0x%x.\n\n
+0x82004040	The GPU is hung!  D3D version is %i.%i %s, kernel is %i, frame is %i.\n\n
+0x82004088	retail
+0x82004090	Breaking into the debugger.  The GPU is hung and can't be recovered\nwithout doing a cold boot.\n
+0x820040F0	\nERR[D3D]: Try reproducing the hang with the debug or instrumented\n          versions of D3D (D3D9D.LIB or D3D9I.LIB) to capture a\n          crash-dump PIX file that can be sent to Xbox developer\n          support.\n\n
+0x820041D0	+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++\n
+0x8200777C	61R 
+0x820077A0	>Y劒?7$t=陶*
+0x820077B0	#?RADIANCE\n#File created by Microsoft (R) D3DX library\nFORMAT=32-bit_rle_rgbe\n#Timestamp: 
+0x8200780C	read error
+0x82007818	%f%s
+0x82007820	%u %u%s
+0x82007834	FORMAT=
+0x8200783C	EXPOSURE=
+0x82007848	32-bit_rle_rgbe
+0x82007858	32-bit_rle_xyze
+0x82007868	#?RADIANCE
+0x82008390	Invalid SOS parameters for sequential JPEG
+0x820083BC	Corrupt JPEG data: found marker 0x%02x instead of RST%d
+0x820083F4	Premature end of JPEG file
+0x82008410	Warning: unknown JFIF revision number %d.%02d
+0x82008440	Corrupt JPEG data: bad Huffman code
+0x82008464	Corrupt JPEG data: premature end of data segment
+0x82008498	Corrupt JPEG data: %u extraneous bytes before marker 0x%02x
+0x820084D8	Inconsistent progression sequence for component %d coefficient %d
+0x8200851C	Unknown Adobe color transform code %d
+0x82008544	Obtained XMS handle %u
+0x8200855C	Freed XMS handle %u
+0x82008570	Unrecognized component IDs %d %d %d, assuming YCbCr
+0x820085A4	JFIF extension marker: RGB thumbnail image, length %u
+0x820085DC	JFIF extension marker: palette thumbnail image, length %u
+0x82008618	JFIF extension marker: JPEG-compressed thumbnail image, length %u
+0x8200865C	Opened temporary file %s
+0x82008678	Closed temporary file %s
+0x82008694	  Ss=%d, Se=%d, Ah=%d, Al=%d
+0x820086B4	    Component %d: dc=%d ac=%d
+0x820086D4	Start Of Scan: %d components
+0x820086F4	Start of Image
+0x82008704	    Component %d: %dhx%dv q=%d
+0x82008724	Start Of Frame 0x%02x: width=%u, height=%u, components=%d
+0x82008760	Smoothing not supported with nonstandard sampling ratios
+0x8200879C	RST%d
+0x820087A4	At marker 0x%02x, recovery action %d
+0x820087CC	Selected %d colors for quantization
+0x820087F0	Quantizing to %d colors
+0x82008808	Quantizing to %d = %d*%d*%d colors
+0x8200882C	        %4u %4u %4u %4u %4u %4u %4u %4u
+0x82008854	Unexpected marker 0x%02x
+0x82008870	Miscellaneous marker 0x%02x, length %u
+0x82008898	    with %d x %d thumbnail image
+0x820088BC	JFIF extension marker: type 0x%02x, length %u
+0x820088EC	Warning: thumbnail image size does not match data length %u
+0x82008928	JFIF APP0 marker: version %d.%02d, density %dx%d  %d
+0x82008960	        %3d %3d %3d %3d %3d %3d %3d %3d
+0x82008988	End Of Image
+0x82008998	Obtained EMS handle %u
+0x820089B0	Freed EMS handle %u
+0x820089C4	Define Restart Interval %u
+0x820089E0	Define Quantization Table %d  precision %d
+0x82008A0C	Define Huffman Table 0x%02x
+0x82008A28	Define Arithmetic Table 0x%02x: 0x%02x
+0x82008A50	Unknown APP14 marker (not Adobe), length %u
+0x82008A7C	Unknown APP0 marker (not JFIF), length %u
+0x82008AA8	Adobe APP14 marker: version %d, flags 0x%04x 0x%04x, transform %d
+0x82008AEC	Caution: quantization tables are too coarse for baseline JPEG
+0x82008B2C	6b  27-Mar-1998
+0x82008B3C	Copyright (C) 1998, Thomas G. Lane
+0x82008B60	Write to XMS failed
+0x82008B74	Read from XMS failed
+0x82008B8C	Image too wide for this implementation
+0x82008BB4	Virtual array controller messed up
+0x82008BD8	Unsupported marker type 0x%02x
+0x82008BF8	Application transferred too few scanlines
+0x82008C24	Write failed on temporary file --- out of disk space?
+0x82008C5C	Seek failed on temporary file
+0x82008C7C	Read failed on temporary file
+0x82008C9C	Failed to create temporary file %s
+0x82008CC0	Invalid JPEG file structure: SOS before SOF
+0x82008CEC	Invalid JPEG file structure: two SOI markers
+0x82008D1C	Unsupported JPEG process: SOF type 0x%02x
+0x82008D48	Invalid JPEG file structure: missing SOS marker
+0x82008D78	Invalid JPEG file structure: two SOF markers
+0x82008DA8	Cannot quantize to more than %d colors
+0x82008DD0	Cannot quantize to fewer than %d colors
+0x82008DF8	Cannot quantize more than %d color components
+0x82008E28	Insufficient memory (case %d)
+0x82008E48	Not a JPEG file: starts with 0x%02x 0x%02x
+0x82008E74	Quantization table 0x%02x was not defined
+0x82008EA0	JPEG datastream contains no image
+0x82008EC4	Huffman table 0x%02x was not defined
+0x82008EEC	Backing store not supported
+0x82008F08	Requested feature was omitted at compile time
+0x82008F38	Not implemented yet
+0x82008F4C	Invalid color quantization mode change
+0x82008F74	Scan script does not transmit all data
+0x82008F9C	Cannot transcode due to multiple use of quantization table %d
+0x82008FDC	Premature end of input file
+0x82008FF8	Empty input file
+0x8200900C	Maximum supported image dimension is %u pixels
+0x8200903C	Missing Huffman code table entry
+0x82009060	Huffman code size table overflow
+0x82009084	Fractional sampling not implemented yet
+0x820090AC	Output file write error --- out of disk space?
+0x820090DC	Input file read error
+0x820090F4	Didn't expect more than one scan
+0x82009118	Write to EMS failed
+0x8200912C	Read from EMS failed
+0x82009144	Empty JPEG image (DNL not supported)
+0x8200916C	Bogus DQT index %d
+0x82009180	Bogus DHT index %d
+0x82009194	Bogus DAC value 0x%x
+0x820091AC	Bogus DAC index %d
+0x820091C0	Unsupported color conversion request
+0x820091E8	Too many color components: %d, max %d
+0x82009210	CCIR601 sampling not implemented yet
+0x82009238	Suspension not allowed here
+0x82009254	Buffer passed to JPEG library is too small
+0x82009280	Bogus virtual array access
+0x820092A0	JPEG parameter struct mismatch: library thinks size is %u, caller expects %u
+0x820092F0	Improper call to JPEG library in state %d
+0x8200931C	Invalid scan script at entry %d
+0x8200933C	Bogus sampling factors
+0x82009354	Invalid progressive parameters at scan script entry %d
+0x8200938C	Invalid progressive parameters Ss=%d Se=%d Ah=%d Al=%d
+0x820093C4	Unsupported JPEG data precision %d
+0x820093E8	Invalid memory pool code %d
+0x82009404	Sampling factors too large for interleaved scan
+0x82009434	Wrong JPEG library version: library is %d, caller expects %d
+0x82009474	Bogus marker length
+0x82009488	Bogus JPEG colorspace
+0x820094A0	Bogus input colorspace
+0x820094B8	Bogus Huffman table definition
+0x820094D8	IDCT output block size %d not supported
+0x82009500	DCT coefficient out of range
+0x82009520	Invalid component ID %d in SOS
+0x82009540	Bogus buffer control mode
+0x8200955C	MAX_ALLOC_CHUNK is wrong, please fix
+0x82009584	ALIGN_TYPE is wrong, please fix
+0x820095A4	Sorry, there are legal restrictions on arithmetic coding
+0x820095E0	Bogus message code %d
+0x820097EC	[XAPI RETURN VALUE] 1\n
+0x82009804	1.0.5
+0x82009810	Incompatible libpng version in application and library
+0x82009848	Width too large to process image data; rowbytes will overflow.
+0x82009888	image size exceeds user limits in IHDR
+0x82009900	IDAT
+0x82009908	IEND
+0x82009910	PLTE
+0x82009918	gAMA
+0x82009920	sRGB
+0x82009928	tRNS
+0x82009930	zlib version error
+0x82009944	zlib memory error
+0x82009958	Unknown zlib error
+0x8200996C	1.1.4
+0x82009974	Missing PLTE before IDAT
+0x82009990	Missing IHDR before IDAT
+0x820099AC	PNG file corrupted by ASCII conversion
+0x820099D4	Not a PNG file
+0x820099E4	Extra compressed data
+0x820099FC	Not enough image data
+0x82009A14	Decompression error
+0x82009A28	Invalid attempt to read row data
+0x82009A4C	Width too large for libpng to process image data.
+0x82009ADC	NULL row buffer
+0x82009AEC	Call to NULL read function
+0x82009B08	same structure.  Resetting write_data_fn to NULL.
+0x82009B40	It's an error to set both read_data_fn and write_data_fn in the 
+0x8200BC90	IDAT
+0x8200BC98	IEND
+0x8200BCA0	PLTE
+0x8200BD4C	unknown compression method
+0x8200BD68	invalid window size
+0x8200BD7C	incorrect header check
+0x8200BD94	incorrect data check
+0x8200BE24	invalid chunk type
+0x8200BE38	Ignoring bad adaptive filter type
+0x8200BE5C	PNG unsigned integer out of range.\n
+0x8200BE80	CRC error
+0x8200BE8C	Unknown filter method in IHDR
+0x8200BEAC	Unknown compression method in IHDR
+0x8200BED0	Unknown interlace method in IHDR
+0x8200BEF4	Invalid color type/bit depth combination in IHDR
+0x8200BF28	Invalid color type in IHDR
+0x8200BF44	Invalid bit depth in IHDR
+0x8200BF60	Invalid image size in IHDR
+0x8200BF7C	Invalid IHDR chunk
+0x8200BF90	Out of place IHDR
+0x8200BFA4	Truncating incorrect tRNS chunk length
+0x8200BFCC	Invalid palette chunk
+0x8200BFE4	Duplicate PLTE chunk
+0x8200BFFC	Invalid PLTE after IDAT
+0x8200C014	Missing IHDR before PLTE
+0x8200C030	Incorrect IEND chunk length
+0x8200C04C	No image in file
+0x8200C060	Ignoring incorrect gAMA value when sRGB is also present
+0x8200C0A8	Duplicate gAMA chunk
+0x8200C0C0	Out of place gAMA chunk
+0x8200C0D8	Invalid gAMA after IDAT
+0x8200C0F0	Incorrect gAMA chunk length
+0x8200C10C	Missing IHDR before gAMA
+0x8200C128	Unknown sRGB intent
+0x8200C13C	Duplicate sRGB chunk
+0x8200C154	Out of place sRGB chunk
+0x8200C16C	Invalid sRGB after IDAT
+0x8200C184	Incorrect sRGB chunk length
+0x8200C1A0	Missing IHDR before sRGB
+0x8200C1BC	tRNS chunk not allowed with alpha channel
+0x8200C1E8	Incorrect tRNS chunk length
+0x8200C204	Duplicate tRNS chunk
+0x8200C21C	Invalid tRNS after IDAT
+0x8200C234	Zero length tRNS chunk
+0x8200C24C	Missing PLTE before tRNS
+0x8200C268	Missing IHDR before tRNS
+0x8200C284	unknown critical chunk
+0x8200C29C	Extra compression data
+0x8200C2B4	Decompression Error
+0x8200CF3C	buffer error
+0x8200CF4C	insufficient memory
+0x8200CF60	data error
+0x8200CF6C	stream error
+0x8200CF7C	file error
+0x8200CF88	stream end
+0x8200D040	too many length or distance symbols
+0x8200D064	invalid stored block lengths
+0x8200D084	invalid block type
+0x8200D0D8	invalid distance code
+0x8200E404	oversubscribed dynamic bit lengths tree
+0x8200E42C	incomplete literal/length tree
+0x8200E44C	oversubscribed literal/length tree
+0x8200E470	empty distance tree with lengths
+0x8200E494	incomplete distance tree
+0x8200E4B0	oversubscribed distance tree
+0x82012B9C	(null)
+0x82012D20	TLOSS error\n
+0x82012D30	SING error\n
+0x82012D3C	DOMAIN error\n
+0x82012D50	R6034\nAn application has made an attempt to load the C runtime library incorrectly.\nPlease contact the application's support team for more information.\n
+0x82012DF0	R6033\n- Attempt to use MSIL code from this assembly during native code initialization\nThis indicates a bug in your application. It is most likely the result of calling an MSIL-compiled (/clr) function from a native constructor or from DllMain.\n
+0x82012EE8	R6032\n- not enough space for locale information\n
+0x82012F20	R6031\n- Attempt to initialize the CRT more than once.\nThis indicates a bug in your application.\n
+0x82012F84	R6030\n- CRT not initialized\n
+0x82012FA4	R6028\n- unable to initialize heap\n
+0x82012FC8	R6027\n- not enough space for lowio initialization\n
+0x82012FFC	R6026\n- not enough space for stdio initialization\n
+0x82013030	R6025\n- pure virtual function call\n
+0x82013054	R6024\n- not enough space for _onexit/atexit table\n
+0x82013088	R6019\n- unable to open console device\n
+0x820130B0	R6018\n- unexpected heap error\n
+0x820130D0	R6017\n- unexpected multithread lock error\n
+0x820130FC	R6016\n- not enough space for thread data\n
+0x82013128	\nThis application has requested the Runtime to terminate it in an unusual way.\nPlease contact the application's support team for more information.\n
+0x820131BC	R6009\n- not enough space for environment\n
+0x820131E8	R6008\n- not enough space for arguments\n
+0x82013210	R6002\n- floating point not loaded\n
+0x82013234	_nextafter
+0x82013240	_logb
+0x82013254	frexp
+0x8201325C	fmod
+0x82013264	_hypot
+0x8201326C	_cabs
+0x82013274	ldexp
+0x8201327C	modf
+0x82013284	fabs
+0x8201328C	floor
+0x82013294	ceil
+0x820132A8	sqrt
+0x820132B0	atan2
+0x820132B8	atan
+0x820132C0	acos
+0x820132C8	asin
+0x820132D0	tanh
+0x820132D8	cosh
+0x820132E0	sinh
+0x820132E8	log10
+0x82013574	dddd, MMMM dd, yyyy
+0x82013588	MM/dd/yy
+0x8201359C	December
+0x820135A8	November
+0x820135B4	October
+0x820135BC	September
+0x820135C8	August
+0x820135D0	July
+0x820135D8	June
+0x820135E0	April
+0x820135E8	February
+0x820135F4	January
+0x8201362C	Saturday
+0x82013638	Friday
+0x82013640	Thursday
+0x8201364C	Wednesday
+0x82013658	Tuesday
+0x82013660	Monday
+0x82013668	Sunday
+0x82013EB0	JanFebMarAprMayJunJulAugSepOctNovDec
+0x82013EEC	1#INF
+0x82013EF4	1#IND
+0x82013EFC	1#SNAN
+0x82014048	%08x
+0x820165F4	@9劒
+0x82016668	@s33<岺h
+0x82023EB8	?閉消
+0x82024038	?閉消
+0x820240F8	?閉消
+0x8207831C	ktm91.bop
+0x82081E3C	DDLT\\dlllll
+0x82082760	efc_2d
+0x8208276C	xxxx
+0x820827F8	local alloc for texlot
+0x82082820	%4.3f
+0x82082828	TTwin
+0x8208294C	SI24
+0x82082954	SI16
+0x8208295C	SI12
+0x82082964	SI08
+0x8208296C	SI04
+0x82082974	E1ON
+0x8208297C	E2ON
+0x82082984	E3ON
+0x8208298C	E4ON
+0x82082994	E5ON
+0x8208299C	E6ON
+0x820829A4	FDOT
+0x820829AC	exp_window
+0x820829B8	exp_text_icon
+0x820829C8	exp_nums
+0x820829D4	golby_window
+0x820829E4	golby_num
+0x820829F0	golby_total_num
+0x82082A00	findings_window
+0x82082A24	next_icon
+0x82082A44	lv_text_icon
+0x82082A54	lv_nums
+0x82082A5C	hp_window
+0x82082A68	hp_text_icon
+0x82082A78	hp_nums
+0x82082A80	hp_add_nums
+0x82082A8C	param_add
+0x82082A98	skill_window
+0x82082AEC	DAMG
+0x82082AF4	RECV
+0x82082AFC	FDIN
+0x82082B0C	intelli_main
+0x82082B90	NMDL
+0x82082B98	NOBJ
+0x82082BA0	Mefc
+0x82082BA8	CF Demo
+0x82082BC8	FJeye_L
+0x82082BD0	FJeye_R
+0x82082BD8	Jkubi
+0x82082BE0	Jhead
+0x82082BE8	JsebC
+0x82082BF0	route_%02d
+0x82082BFC	sound\\cxs\\
+0x82082C08	%s%s
+0x82082C10	tnt03.e
+0x82082C18	prs01.e
+0x82082C20	kts01.e
+0x82082C28	tnt01.e
+0x82082C30	CF Task
+0x82082C38	Union HEAP
+0x82082C44	MapSE HEAP
+0x82082C50	weapon
+0x82082C58	tasuki_sw
+0x82082C64	%02d.e
+0x82082C6C	lib.e
+0x82082C74	pause
+0x82082C7C	.csf
+0x82082C84	sound\\mapSE\\
+0x82082C94	%s%s%s
+0x82082C9C	cfdata\\
+0x82082CA4	.x3tex
+0x82082CAC	cfdata\\maptex\\
+0x82082CBC	weapon_sw
+0x82082CC8	tasuki_sp
+0x82082CD4	BattleKeep.bop
+0x82082CE4	tnk90.bop
+0x82082CF0	E%04d.e
+0x82082D38	MDIN
+0x82082D40	LGIN
+0x82082D48	p1.fnt
+0x82082D50	p1_g.fnt
+0x82082DD4	Console
+0x82082E7C	host://
+0x82082E84	game:
+0x82082E8C	game:\\index.vmtoc
+0x82082EC8	CreateModel:%s
+0x82082ED8	FJmayuSoto_L
+0x82082EE8	FJmayuNaka_L
+0x82082EF8	FJmayuUti_L
+0x82082F04	FJmayuUti_R
+0x82082F10	FJmayuNaka_R
+0x82082F20	FJmayuSoto_R
+0x82082F30	JoyaA_L
+0x82082F38	JoyaB_L
+0x82082F40	JoyaC_L
+0x82082F48	JhitoA_L
+0x82082F54	JhitoB_L
+0x82082F60	JhitoC_L
+0x82082F6C	JnakaA_L
+0x82082F78	JnakaB_L
+0x82082F84	JnakaC_L
+0x82082F90	JkusuA_L
+0x82082F9C	JkusuB_L
+0x82082FA8	JkusuC_L
+0x82082FB4	JkoyuA_L
+0x82082FC0	JkoyuB_L
+0x82082FCC	JkoyuC_L
+0x82082FD8	JoyaA_R
+0x82082FE0	JoyaB_R
+0x82082FE8	JkoyuA_R
+0x82082FF4	JkoyuB_R
+0x82083000	JkoyuC_R
+0x8208300C	JkusuA_R
+0x82083018	JkusuB_R
+0x82083024	JkusuC_R
+0x82083030	JnakaA_R
+0x8208303C	JnakaB_R
+0x82083048	JnakaC_R
+0x82083054	JhitoA_R
+0x82083060	JhitoB_R
+0x8208306C	JhitoC_R
+0x82083078	JoyaC_R
+0x82083084	move
+0x8208308C	Jhand_R
+0x82083094	Jhand_L
+0x820830B0	CreateObject:%s
+0x820830C0	PS%02d
+0x820831C0	ed2.bmd
+0x820831C8	ed1.bmd
+0x820831D0	op.bmd
+0x820831D8	OP_CREDIT_TASK
+0x820831E8	ED_CREDIT_TASK
+0x82083210	START
+0x8208322C	ChangeMode
+0x82083268	btldata\\enemy\\ep001.bop
+0x82083280	btldata\\voice\\pc002.csf
+0x82083298	btldata\\player\\pc002.bop
+0x820832B4	btldata\\map\\tnk90.bop
+0x820832CC	btldata\\BattleKeep.bop
+0x820832E4	DEOP
+0x820832EC	DELO
+0x820832F4	DENE
+0x820832FC	OPOF
+0x82083304	LOOF
+0x8208330C	NEOF
+0x82083314	OPON
+0x8208331C	LOON
+0x82083324	NEON
+0x8208332C	title.bmd
+0x82083338	TITLE_TASK
+0x82083344	sound\\cxs\\mp101.cxs
+0x82083358	DEST
+0x82083370	pp06_v2
+0x82083378	pp06_cf_work
+0x82083388	pp06_v1
+0x82083390	pcVOL_Prologue
+0x820833A0	pcVOL_v1
+0x820833AC	e4090_030_sls
+0x820833BC	e2130_060_sls
+0x820833CC	e2120_020_sls
+0x820833DC	pcSLS_idle_sick
+0x820833EC	pcSLS_v1
+0x820833F8	pcJRB_cf_idle
+0x82083408	pcJRB_v1
+0x82083414	pcFST_special1
+0x82083424	pcFST_LevelUp
+0x82083434	pcFST_idle_sick
+0x82083444	pcFST_down
+0x82083450	pcFST_cf_idle
+0x82083460	pcFST_v1
+0x8208346C	pcCPN_guard_ret
+0x8208347C	pcCPN_guard
+0x82083488	pcCPN_idle
+0x82083494	pcCPN_cf_idle
+0x820834A4	pcCPN_v1
+0x820834B0	e3100_060_clv
+0x820834C0	pcCLV_v1
+0x820834CC	pcBET_cf_idle_u
+0x820834DC	pcBET_v1
+0x820834E8	pcPLK_run
+0x820834F4	pcPLK_LevelUp
+0x82083504	pcPLK_idle
+0x82083510	pcPLK_dead_retu
+0x82083520	pcPLK_cf_run
+0x82083530	pcPLK_v1
+0x8208353C	npcCRS_cf_think
+0x8208354C	npcCRS_v1
+0x82083558	em19_v3
+0x82083560	em19_v2
+0x82083568	em19_down
+0x82083574	em19_v1
+0x8208357C	em16_v3
+0x82083584	em16_v2
+0x8208358C	em16_cf_sit
+0x82083598	em16_cf_get
+0x820835A4	em16_cf_cuddle
+0x820835B4	em16_v1
+0x820835BC	bosWLZ_Prologue
+0x820835CC	e6060_720_wlz
+0x820835DC	e6060_625_wlz
+0x820835EC	bosWLZ_v1
+0x820835F8	bosRND_v2
+0x82083604	bosRND_special2
+0x82083614	bosRND_special1
+0x82083624	bosRND_magic
+0x82083634	bosRND_idle
+0x82083640	bosRND_attack2
+0x82083650	bosRND_v1
+0x8208365C	bos08_v2
+0x82083668	bos08_run
+0x82083674	bos08_special2
+0x82083684	bos08_special1
+0x82083694	bos08_magic
+0x820836A0	bos08_idle_sick
+0x820836B0	bos08_guard
+0x820836BC	bos08_down
+0x820836C8	bos08_cf_angry
+0x820836D8	bos08_attack2
+0x820836E8	DEFAULT
+0x820836F0	bos08_v1
+0x820836FC	CollisionHeap
+0x82083730	Jhip
+0x82083738	ReadyDataQueueHeap
+0x82083764	SoundRegionAram
+0x82083774	StreamHeap
+0x82083A54	todo: (CCylinder::IsTransformEllipseCylinderCollision)\n
+0x82083E1C	todo: (CEllipseCylinder::IsTransformSphereCollision)\n
+0x82083E54	todo: (CEllipseCylinder::IsTransformStraightLineCollision)\n
+0x82083E90	todo: (CEllipseCylinder::IsTransformHalfLineCollision)\n
+0x82083EC8	todo: (CEllipseCylinder::IsTransformLineSegmentCollision)\n
+0x82083F04	todo: (CEllipseCylinder::IsTransformPlaneCollision)\n
+0x82083F3C	todo: (CEllipseCylinder::IsTransformPolygonCollision)\n
+0x82083F74	todo: (CEllipseCylinder::IsTransformBoxCollision)\n
+0x82083FA8	todo: (CEllipseCylinder::IsTransformEllipseCollision)\n
+0x82083FE0	todo: (CEllipseCylinder::IsTransformCylinderCollision)\n
+0x82084018	todo: (CEllipseCylinder::IsTransformEllipseCylinderCollision)\n
+0x82084058	APPKEEP
+0x82084060	AppKeep.bmd
+0x8208406C	BMD 
+0x82084074	ActionTask
+0x82084080	ObjectQueueTask
+0x820840EC	ClimbSE
+0x82084A78	intelli_stack
+0x82084B04	MARKER 
+0x82084B0C	2DCANVS
+0x82084B14	TEXOBJ 
+0x82084B1C	TEXRES 
+0x82084B24	PAD    
+0x82084B2C	CAMERA 
+0x82084B34	LIGHT  
+0x82084B3C	EFFECT 
+0x82084B44	MODEL  
+0x82084B4C	EMPTY  
+0x82084B54	objm_list
+0x82084B60	objm_col
+0x82084B6C	objm_que
+0x82084B78	objm_mtn
+0x82084B84	objm_cf
+0x82084B8C	objm_trap
+0x82084B98	objm_ride
+0x82084BA4	objm_obj
+0x82084BB0	objm_elm
+0x82084BBC	objm_stat
+0x82084BC8	objm_cnv
+0x82084BD4	objm_afc
+0x82084BE0	ObjectList TASK
+0x82086D8C	BtlEndTask
+0x82086D98	opt_Cweapon01
+0x82086DA8	ARR1
+0x82086DB4	PAT1
+0x82086DBC	DEL1
+0x82086DC4	DMG1
+0x82086DCC	HEA1
+0x82086DD8	bKcm
+0x82086DE0	keyMark
+0x82086DE8	SUOT
+0x82086DF0	MSOT
+0x82086DF8	default.e
+0x82086E04	btldata\\script\\ai\\
+0x82086E18	%s%s.e
+0x82086E20	btl_exit_text.tex
+0x82086E34	levelup_JPN.tex
+0x82086E44	btldata\\
+0x82086E50	BOP 
+0x82086E58	btldata\\player\\
+0x82086E68	%spc%03d.bop
+0x82086E78	btldata\\enemy\\
+0x82086E88	%sep%03d.bop
+0x82086E98	btldata\\map\\
+0x82086EA8	opt_Frontheel_L
+0x82086EB8	opt_Frontheel_R
+0x82086EC8	battle_light_01
+0x82086ED8	bMAP
+0x82086EE0	ShadePlt
+0x82086EEC	bALG
+0x82086EF4	bPLK
+0x82086EFC	bBET
+0x82086F04	bCPN
+0x82086F0C	bVOL
+0x82086F14	bSLS
+0x82086F1C	bJRB
+0x82086F24	bFST
+0x82086F2C	bCLV
+0x82086F34	bMCH
+0x82086F3C	JsebA
+0x82086F44	weapon_01
+0x82086F50	InSkirt_sw
+0x82086F5C	InSkirt_sp
+0x82086F68	%03dbEnemy
+0x82086F74	ktm90.bop
+0x82086F84	COLZ
+0x82086F8C	COLF
+0x82086F94	COLE
+0x82086F9C	COLD
+0x82086FA4	COLC
+0x82086FAC	COLB
+0x82086FB4	COLA
+0x82086FBC	COL9
+0x82086FC4	COL8
+0x82086FCC	COL7
+0x82086FD4	COL6
+0x82086FDC	COL5
+0x82086FE4	COL4
+0x82086FEC	COL3
+0x82086FF4	COL2
+0x82086FFC	COL1
+0x82087004	COL0
+0x8208700C	PAT%1d
+0x82087014	CL%1X
+0x8208701C	PATG
+0x82087024	bOvE
+0x8208702C	MP118.cxs
+0x82087038	MIOT
+0x82087040	btldata\\script\\tutorial\\t0003.e
+0x82087060	btldata\\script\\tutorial\\t0002.e
+0x82087080	btldata\\script\\tutorial\\t0001.e
+0x820870A4	btlmanager
+0x820870B0	MP117.cxs
+0x820870BC	opt_00
+0x820870C4	hair01_sw
+0x820870D0	hair02_sw
+0x820870DC	hat01_sw
+0x820870E8	hat02_sw
+0x820870F4	BHIT
+0x820870FC	BTLS
+0x820872A0	SHA2
+0x820872A8	SHA3
+0x820872B0	SHA4
+0x820872B8	btldata\\voice\\
+0x820872C8	%spc%03d_usa.csf
+0x820872DC	%spc%03d.csf
+0x820872EC	bosCPN_v1
+0x820872F8	%spc004.csf
+0x82087304	%spc004_usa.csf
+0x82087314	_usa.csf
+0x82087320	bFootSE
+0x82087328	FD%1d%1d
+0x82087334	arrow
+0x8208733C	loc_21
+0x82087344	BC  
+0x8208734C	MBC 
+0x82087354	TABL
+0x8208735C	DATA
+0x82087364	FontManager_Task
+0x82087390	CTextSelectHeap
+0x820873A0	TextMgr Task
+0x820873B0	SLEP
+0x820873B8	ACTV
+0x820873D8	campdata\\camp_grp0.bmd
+0x820873F0	campdata\\camp_grp1.bmd
+0x82087408	campdata\\camp_grp2.bmd
+0x82087420	campdata\\camp_grp3.bmd
+0x82087438	campdata\\camp_grp4.bmd
+0x82087450	campdata\\camp_grp5.bmd
+0x82087484	CampList
+0x82087490	CampEfx
+0x82087498	CampWnd
+0x820874A0	CampTex
+0x820874A8	CampTime
+0x820874B4	CampHp
+0x820874BC	CampPWnd
+0x820874C8	CampScrl
+0x820874D4	CampVolCont
+0x820874E0	ItemTab
+0x820874E8	CampShopItem
+0x820874F8	CampItemSet
+0x82087504	CampMscSet
+0x82087510	00:00:00
+0x8208751C	CampEffect
+0x82087560	CampUseItem
+0x8208756C	また会おう、小僧。
+0x82087580	しめて%dGだな。\nまた会おう、小僧。
+0x820875A4	またのお越しを、お待ちしております。
+0x820875D0	全部で%dGでございますね。\nまたのごひいきを、お待ちしております。
+0x82087614	いらっしゃいませ。今日は、写真屋さんがみえていますよ。
+0x8208764C	いらっしゃいませ。今日は、わたしどもで扱わせていただきます。
+0x82087838	君ね、これは、そうそう撮れる写真じゃない。\n%dGで買い取ろう。
+0x82087878	君ね、これは、一級品だな。\n%dGで買い取ろう。
+0x820878A8	君ね、これは、またとない一瞬だな。\n%dGで買い取ろう。
+0x820878E0	君ね、これは、たいしたもんだ。\n%dGで買い取ろう。
+0x82087914	いいじゃないか。りっぱなもんだ。\n%dGで買い取ろう。
+0x82087948	いいじゃないか。この調子でたのむよ。\n%dGで買い取ろう。
+0x82087980	いいじゃないか。すみに置けんな。\n%dGで買い取ろう。
+0x820879B4	悪くないな。ちょっとしたもんだ。\n%dGで買い取ろう。
+0x820879E8	悪くないな。売り物になるよ。\n%dGで買い取ろう。
+0x82087A18	なんだね、この紙くずは。猫にボタンを踏まれたのか。\n%dGで買い取ろう。
+0x82087A60	なんだね、この紙くずは。弁当の包み紙にでもするのかね。\n%dGで買い取ろう。
+0x82087AB0	なんだね、この紙くずは。風呂のたきつけにでもするのかね。\n%dGで買い取ろう。
+0x82087B00	なんだね、この紙くずは。レンズキャップを外し忘れたのかね。\n%dGで買い取ろう。
+0x82087B50	なんだね、この紙くずは。レンズキャップがついてたほうがましだな。\n%dGで買い取ろう。
+0x82087BA4	ありがとうございます。\n%dGでお引き受けいたします。
+0x82087BD8	CampPhoto
+0x82087C10	MenuSelect_Heap1
+0x82087C24	MenuSelect_Heap2
+0x82087C38	MenuSelect_Heap3
+0x82087C60	Button_A
+0x82087C6C	Button_B
+0x82087C78	<d48>
+0x82087C80	<d40>
+0x82087C88	PhotoHeap
+0x82087CB8	DWON
+0x82087CE8	VolumeGauge
+0x82087CF8	いいえ
+0x82087D04	はい
+0x82087D40	%sMP1%d.wav
+0x82087D74	em23_v5
+0x82087D7C	em25_v6
+0x82087D84	em25_v5
+0x82087D8C	em25_v4
+0x82087D94	em19_v9
+0x82087D9C	em19_v8
+0x82087DA4	em19_v7
+0x82087DAC	em19_v6
+0x82087DB4	bos08_v4
+0x82087DC0	em19_v5
+0x82087DC8	em19_v4
+0x82087DD0	bos08_v3
+0x82087DDC	em23_v4
+0x82087DE4	em19_vb
+0x82087DEC	em19_va
+0x82087DF4	bos16_v1
+0x82087E00	em09_v4
+0x82087E08	bosTUB_v2
+0x82087E14	bosTUB_v1
+0x82087E20	bosFGA_v2
+0x82087E2C	bosFGA_v1
+0x82087E38	bos10_v2
+0x82087E44	bos10_v1
+0x82087E50	bos09_v2
+0x82087E5C	bos09_v1
+0x82087E68	bos07_v2
+0x82087E74	bos07_v1
+0x82087E80	bos06_v2
+0x82087E8C	bos06_v1
+0x82087E98	bos05_v2
+0x82087EA4	bos05_v1
+0x82087EB0	bos04_v2
+0x82087EBC	bos04_v1
+0x82087EC8	bos03_v2
+0x82087ED4	bos03_v1
+0x82087EE0	bos02_v2
+0x82087EEC	bos02_v1
+0x82087EF8	bos01_v2
+0x82087F04	bos01_v1
+0x82087F10	em26_v3
+0x82087F18	em26_v2
+0x82087F20	em26_v1
+0x82087F28	em25_v3
+0x82087F30	em25_v2
+0x82087F38	em25_v1
+0x82087F40	em24_v3
+0x82087F48	em24_v2
+0x82087F50	em24_v1
+0x82087F58	em23_v3
+0x82087F60	em23_v2
+0x82087F68	em23_v1
+0x82087F70	em22_v3
+0x82087F78	em22_v2
+0x82087F80	em22_v1
+0x82087F88	em21_v3
+0x82087F90	em21_v2
+0x82087F98	em21_v1
+0x82087FA0	em20_v3
+0x82087FA8	em20_v2
+0x82087FB0	em18_v3
+0x82087FB8	em18_v2
+0x82087FC0	em18_v1
+0x82087FC8	em17_v3
+0x82087FD0	em17_v2
+0x82087FD8	em17_v1
+0x82087FE0	em15_v3
+0x82087FE8	em15_v2
+0x82087FF0	em15_v1
+0x82087FF8	em14_v3
+0x82088000	em14_v2
+0x82088008	em14_v1
+0x82088010	em13_v3
+0x82088018	em13_v2
+0x82088020	em13_v1
+0x82088028	em12_v3
+0x82088030	em12_v2
+0x82088038	em11_v3
+0x82088040	em11_v2
+0x82088048	em11_v1
+0x82088050	em10_v3
+0x82088058	em10_v2
+0x82088060	em09_v3
+0x82088068	em09_v2
+0x82088070	em09_v1
+0x82088078	em08_v3
+0x82088080	em08_v2
+0x82088088	em08_v1
+0x82088090	em07_v3
+0x82088098	em07_v2
+0x820880A0	em12_v1
+0x820880A8	em10_v1
+0x820880B0	em20_v1
+0x820880B8	em07_v1
+0x8209DB98	xlp11
+0x8209DBA0	xlp10
+0x8209DBA8	xlp09
+0x8209DBB0	xlp08
+0x8209DBB8	xlp07
+0x8209DBC0	xlp06
+0x8209DBC8	xlp05
+0x8209DBD0	xlp04
+0x8209DBD8	XLP_C
+0x8209DBE0	xlp03
+0x8209DBE8	XLP_B
+0x8209DBF0	xlp02
+0x8209DBFC	XLP_A
+0x8209DC04	xlp01
+0x8209DC0C	wbk05
+0x8209DC14	wbk04
+0x8209DC1C	wbk03
+0x8209DC24	wbk02
+0x8209DC30	wbk01
+0x8209DC38	wau09
+0x8209DC40	wau08
+0x8209DC48	wau07
+0x8209DC50	wau06
+0x8209DC58	wau05
+0x8209DC60	wau04
+0x8209DC68	wau03
+0x8209DC70	wau02
+0x8209DC7C	wau01
+0x8209DC84	uns23
+0x8209DC8C	uns22
+0x8209DC94	uns21
+0x8209DC9C	uns20
+0x8209DCA4	uns19
+0x8209DCAC	uns18
+0x8209DCB4	uns17
+0x8209DCBC	uns16
+0x8209DCC4	uns15
+0x8209DCCC	uns14
+0x8209DCD4	uns13
+0x8209DCDC	uns12
+0x8209DCE4	uns11
+0x8209DCEC	uns10
+0x8209DCF4	uns09
+0x8209DCFC	uns08
+0x8209DD04	uns07
+0x8209DD0C	uns06
+0x8209DD14	uns05
+0x8209DD1C	uns04
+0x8209DD24	uns03
+0x8209DD2C	uns02
+0x8209DD38	uns01
+0x8209DD40	tnt61
+0x8209DD48	tnt60
+0x8209DD50	tnt45
+0x8209DD58	tnt44
+0x8209DD60	tnt43
+0x8209DD68	tnt42
+0x8209DD70	tnt41
+0x8209DD78	TNT_ROOM
+0x8209DD84	TNT_D
+0x8209DD8C	tnt40
+0x8209DD94	tnt06
+0x8209DD9C	TNT05
+0x8209DDA4	tnt05
+0x8209DDAC	TNT04
+0x8209DDB4	TNT_C
+0x8209DDBC	tnt04
+0x8209DDC4	tnt03
+0x8209DDCC	TNT02
+0x8209DDD4	TNT_B
+0x8209DDDC	tnt02
+0x8209DDE4	TNT_A
+0x8209DDEC	tnt01
+0x8209DDF4	tnk02
+0x8209DE00	tnk01
+0x8209DE08	tcd08
+0x8209DE10	tcd07
+0x8209DE18	tcd06
+0x8209DE20	tcd05
+0x8209DE28	tcd04
+0x8209DE30	tcd03
+0x8209DE38	tcd02
+0x8209DE44	tcd01
+0x8209DE4C	svh60
+0x8209DE54	SVH_B
+0x8209DE5C	svh40
+0x8209DE64	svh04
+0x8209DE6C	svh03
+0x8209DE74	svh02
+0x8209DE80	SVH_A
+0x8209DE88	svh01
+0x8209DE90	rvb41
+0x8209DE98	RVB_B
+0x8209DEA0	rvb40
+0x8209DEA8	rvb02
+0x8209DEB4	RVB_A
+0x8209DEBC	rvb01
+0x8209DEC4	RTY04
+0x8209DECC	RTY_B
+0x8209DED4	rty04
+0x8209DEDC	RTY03
+0x8209DEE4	rty03
+0x8209DEEC	rty02
+0x8209DEF4	RTY01_02
+0x8209DF00	RTY_A
+0x8209DF08	rty01
+0x8209DF10	rtk07
+0x8209DF18	rtk06
+0x8209DF20	rtk05
+0x8209DF28	rtk04
+0x8209DF30	RTK_C
+0x8209DF38	rtk03
+0x8209DF40	RTK_B
+0x8209DF48	rtk02
+0x8209DF54	RTK_A
+0x8209DF5C	rtk01
+0x8209DF64	RTD_H
+0x8209DF6C	rtd46
+0x8209DF74	RTD_G
+0x8209DF7C	rtd45
+0x8209DF84	RTD_F
+0x8209DF8C	rtd44
+0x8209DF94	RTD_E
+0x8209DF9C	rtd43
+0x8209DFA4	RTD_D
+0x8209DFAC	rtd42
+0x8209DFB4	rtd41
+0x8209DFBC	RTD04_46
+0x8209DFC8	RTD_C
+0x8209DFD0	rtd04
+0x8209DFD8	RTD03
+0x8209DFE0	RTD_B
+0x8209DFE8	rtd03
+0x8209DFF0	rtd02
+0x8209DFF8	RTD01
+0x8209E000	RTD_A
+0x8209E008	rtd01
+0x8209E010	ROC_D
+0x8209E018	roc11
+0x8209E020	roc10
+0x8209E028	roc09
+0x8209E030	roc08
+0x8209E038	roc07
+0x8209E040	roc06
+0x8209E048	roc05
+0x8209E050	ROC_C
+0x8209E058	roc04
+0x8209E060	roc03
+0x8209E068	ROC_B
+0x8209E070	roc02
+0x8209E07C	roc01
+0x8209E088	prs01
+0x8209E090	NIS04
+0x8209E098	NIS_B
+0x8209E0A0	nis04
+0x8209E0A8	NIS03
+0x8209E0B0	nis03
+0x8209E0B8	nis02
+0x8209E0C4	NIS_A
+0x8209E0CC	nis01
+0x8209E0D4	lnt08
+0x8209E0DC	lnt07
+0x8209E0E4	LNT06_08
+0x8209E0F0	lnt06
+0x8209E0F8	lnt05
+0x8209E100	LNT04_05
+0x8209E10C	lnt04
+0x8209E114	lnt03
+0x8209E11C	LNT02_03
+0x8209E128	lnt02
+0x8209E134	lnt01
+0x8209E13C	kzf71
+0x8209E144	kzf70
+0x8209E14C	kzf69
+0x8209E154	kzf68
+0x8209E15C	kzf67
+0x8209E164	kzf66
+0x8209E16C	kzf65
+0x8209E174	kzf64
+0x8209E17C	kzf63
+0x8209E184	kzf62
+0x8209E18C	kzf61
+0x8209E194	kzf60
+0x8209E19C	kzf59
+0x8209E1A4	kzf58
+0x8209E1AC	kzf57
+0x8209E1B4	kzf56
+0x8209E1BC	kzf55
+0x8209E1C4	kzf54
+0x8209E1CC	kzf53
+0x8209E1D4	kzf52
+0x8209E1DC	kzf51
+0x8209E1E4	kzf50
+0x8209E1EC	kzf49
+0x8209E1F4	kzf48
+0x8209E1FC	kzf47
+0x8209E204	kzf46
+0x8209E20C	kzf45
+0x8209E214	kzf44
+0x8209E21C	kzf43
+0x8209E224	kzf42
+0x8209E22C	KZF41_70
+0x8209E238	kzf41
+0x8209E240	KZF40
+0x8209E248	KZF_B
+0x8209E250	kzf40
+0x8209E258	KZF01
+0x8209E260	KZF_A
+0x8209E268	kzf01
+0x8209E270	KTS02
+0x8209E278	kts02
+0x8209E280	KTS01
+0x8209E28C	kts01
+0x8209E294	ktm10
+0x8209E29C	ktm09
+0x8209E2A4	ktm08
+0x8209E2AC	ktm07
+0x8209E2B4	KTM_DAY
+0x8209E2BC	ktm06
+0x8209E2C4	ktm05
+0x8209E2CC	ktm04
+0x8209E2D4	ktm03
+0x8209E2DC	ktm02
+0x8209E2E4	KTM_NIGHT
+0x8209E2F4	ktm01
+0x8209E2FC	hno03
+0x8209E304	hno02
+0x8209E310	hno01
+0x8209E318	gls08
+0x8209E320	gls07
+0x8209E328	gls06
+0x8209E330	gls05
+0x8209E338	gls04
+0x8209E340	gls03
+0x8209E348	gls02
+0x8209E354	gls01
+0x8209E35C	ftm64
+0x8209E364	ftm45
+0x8209E36C	ftm44
+0x8209E374	ftm43
+0x8209E37C	FTM_E
+0x8209E384	ftm42
+0x8209E38C	FTM_D
+0x8209E394	ftm41
+0x8209E39C	FTM_C
+0x8209E3A4	ftm40
+0x8209E3AC	ftm06
+0x8209E3B4	ftm05
+0x8209E3BC	ftm04
+0x8209E3C4	ftm03
+0x8209E3CC	FTM_B
+0x8209E3D4	ftm02
+0x8209E3E0	FTM_A
+0x8209E3E8	ftm01
+0x8209E3F4	FTJ_C
+0x8209E3FC	ftj40
+0x8209E404	FTJ_B
+0x8209E40C	ftj02
+0x8209E414	FTJ_A
+0x8209E41C	ftj01
+0x8209E424	fmt15
+0x8209E42C	fmt14
+0x8209E434	fmt13
+0x8209E43C	fmt12
+0x8209E444	fmt11
+0x8209E44C	fmt10
+0x8209E454	fmt09
+0x8209E45C	fmt08
+0x8209E464	fmt07
+0x8209E46C	fmt06
+0x8209E474	fmt05
+0x8209E47C	fmt04
+0x8209E484	fmt03
+0x8209E48C	FMT_B
+0x8209E494	fmt02
+0x8209E4A0	FMT_A
+0x8209E4A8	fmt01
+0x8209E4B4	eve01
+0x8209E4BC	ELG_C
+0x8209E4C4	elg03
+0x8209E4CC	ELG_B
+0x8209E4D4	elg02
+0x8209E4E0	ELG_A
+0x8209E4E8	elg01
+0x8209E4F0	DLD_E
+0x8209E4F8	dld18
+0x8209E500	DLD_D
+0x8209E508	dld17
+0x8209E510	DLD16_17
+0x8209E51C	DLD_C
+0x8209E524	dld16
+0x8209E52C	DLD_B
+0x8209E534	dld15
+0x8209E53C	dld14
+0x8209E544	dld13
+0x8209E54C	dld12
+0x8209E554	dld11
+0x8209E55C	dld10
+0x8209E564	dld09
+0x8209E56C	dld08
+0x8209E574	dld07
+0x8209E57C	dld06
+0x8209E584	dld05
+0x8209E58C	dld04
+0x8209E594	dld03
+0x8209E59C	dld02
+0x8209E5A4	DLD01_14
+0x8209E5B0	DLD_A
+0x8209E5B8	dld01
+0x8209E5C0	cst04
+0x8209E5C8	cst03
+0x8209E5D0	cst02
+0x8209E5DC	CST_A
+0x8209E5E4	cst01
+0x8209E5EC	cnt42
+0x8209E5F4	cnt41
+0x8209E5FC	CNT_INN
+0x8209E604	CNT_B
+0x8209E60C	cnt40
+0x8209E614	cnt03
+0x8209E61C	cnt02
+0x8209E628	CNT_A
+0x8209E630	cnt01
+0x8209E63C	cbs01
+0x8209E644	ROC_A
+0x8209E64C	cbl02
+0x8209E658	CBL_A
+0x8209E660	cbl01
+0x8209E668	BQM_G
+0x8209E670	bqm49
+0x8209E678	bqm46
+0x8209E680	bqm45
+0x8209E688	bqm44
+0x8209E690	BQM_F
+0x8209E698	bqm43
+0x8209E6A0	bqm42
+0x8209E6A8	BQM_E
+0x8209E6B0	bqm41
+0x8209E6B8	BQM_D
+0x8209E6C0	bqm40
+0x8209E6C8	BQM_C
+0x8209E6D0	bqm03
+0x8209E6D8	BQM_B
+0x8209E6E0	bqm02
+0x8209E6EC	BQM_A
+0x8209E6F4	bqm01
+0x8209E6FC	bqj60
+0x8209E704	bqj18
+0x8209E70C	bqj17
+0x8209E714	bqj16
+0x8209E71C	BQJ_D
+0x8209E724	bqj15
+0x8209E72C	bqj14
+0x8209E734	bqj13
+0x8209E73C	bqj12
+0x8209E744	bqj11
+0x8209E74C	bqj10
+0x8209E754	bqj09
+0x8209E75C	bqj08
+0x8209E764	bqj07
+0x8209E76C	bqj06
+0x8209E774	bqj05
+0x8209E77C	bqj04
+0x8209E784	bqj03
+0x8209E78C	BQJ_C
+0x8209E794	bqj02
+0x8209E7A0	BQJ_A
+0x8209E7A8	bqj01
+0x8209E7B0	bqf60
+0x8209E7B8	bqf48
+0x8209E7C0	bqf47
+0x8209E7C8	bqf45
+0x8209E7D0	bqf44
+0x8209E7D8	bqf43
+0x8209E7E0	bqf42
+0x8209E7E8	bqf41
+0x8209E7F0	BQF_IN
+0x8209E7F8	bqf40
+0x8209E800	BQF01
+0x8209E80C	bqf01
+0x8209E814	BEL_B
+0x8209E81C	bel40
+0x8209E824	bel05
+0x8209E82C	bel04
+0x8209E834	bel03
+0x8209E83C	bel02
+0x8209E848	BEL_A
+0x8209E850	bel01
+0x8209E858	atn06
+0x8209E860	atn05
+0x8209E868	atn04
+0x8209E870	atn03
+0x8209E878	atn02
+0x8209E884	atn01
+0x8209E88C	ara07
+0x8209E894	ara06
+0x8209E89C	ara05
+0x8209E8A4	ara04
+0x8209E8AC	ara03
+0x8209E8B4	ARA_B
+0x8209E8BC	ara02
+0x8209E8C8	ARA_A
+0x8209E8D0	ara01
+0x8209E8D8	ags04
+0x8209E8E0	ags03
+0x8209E8E8	ags02
+0x8209E8F0	ags01
+0x8209E8F8	agn04
+0x8209E904	agn03
+0x8209E90C	agn02
+0x8209E914	AGN_RAIN
+0x8209E924	agn01
+0x8209E92C	agg60
+0x8209E934	agg41
+0x8209E93C	AGG_B
+0x8209E944	agg40
+0x8209E94C	AGG_A
+0x8209E954	agg02
+0x8209E960	AGG_C
+0x8209E968	agg01
+0x8209E970	adt44
+0x8209E978	adt43
+0x8209E980	adt42
+0x8209E988	adt41
+0x8209E990	ADT_B
+0x8209E998	adt40
+0x8209E9A0	adt03
+0x8209E9A8	adt02
+0x8209E9B4	ADT_A
+0x8209E9BC	adt01
+0x8209E9C4	adg40
+0x8209E9CC	adg02
+0x8209E9D8	adg01
+0x8209EDA0	March
+0x820A9F74	NotifyListener
+0x820A9F9C	DEU 
+0x820A9FA4	ITA 
+0x820A9FAC	FRA 
+0x820A9FB4	GBR 
+0x820A9FBC	USA 
+0x820A9FC4	JPN 
+0x820A9FCC	BTX 
+0x820A9FD4	%s:\\%s
+0x820A9FDC	%s:\\*
+0x820AA004	tempdata.txt
+0x820AA014	savecontent%02d
+0x820AA024	%02d
+0x820AA02C	SvLdOpWork
+0x820AA038	ConsoleSetting
+0x820AA430	SigninManager
+0x820AA484	LoadPageHeap
+0x820AA494	SavePageHeap
+0x820AA654	SaveWorkHeap
+0x820AA664	アレグレッド
+0x820AA6DC	%s\n%s
+0x820AA6E4	%02d:%02d:%02d
+0x820AA6F4	WsItemSort
+0x820AADEC	?&ff?D
+0x820AB0E0	<龍&BP
+0x820AB3B8	?i董B$
+0x820AB488	d:\\Tcx\\P1\\project\\P1_eu\\Master\\P1_EU.pdb
+0x8240B0E0	\nMiCCPPhotoshop ICC profile

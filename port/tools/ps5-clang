@@ -1,0 +1,35 @@
+#!/bin/sh
+# Eternal Sonata Reprise PS5 port - C/C++ compiler for native PS5 titles.
+#
+# The same target and flags as PS5_Vulkan's tooling/prospero-clang18, its
+# title compiler. Called as ps5-clang or ps5-clang++ (a symlink).
+#
+# PS5_CLANG picks the clang (default clang-18, the version every PS5 title
+# project was validated with). The SDK root defaults to PS5_Vulkan's copy.
+here=$(cd -- "$(dirname -- "$0")" && pwd)
+# Not PS5_PAYLOAD_SDK: the WSL login shell points that at an older SDK
+# (/opt/ps5-payload-sdk) without libps5platform. ES_PS5_SDK overrides.
+sdk_root=${ES_PS5_SDK:-$here/../../deps/PS5_Vulkan/.deps/native/ps5-payload-sdk}
+# The PS5 target defaults to no exceptions and no RTTI; ReXGlue needs both
+# (guest SEH is a C++ exception), and the title links libunwind with an
+# eh_frame_hdr. Flags given later, such as -fno-exceptions, still win.
+case $(basename -- "$0") in
+    *++) compiler=${PS5_CLANGXX:-clang++-18}
+         lang_flags="-fexceptions -fcxx-exceptions -frtti -fasynchronous-unwind-tables" ;;
+    *)   compiler=${PS5_CLANG:-clang-18}
+         lang_flags="-fasynchronous-unwind-tables" ;;
+esac
+
+# IEEE denormals: the target's default, preserve-sign, assumes a flush-to-zero
+# MXCSR that a title doesn't have. -femulated-tls: libkernel has no static TLS
+# for titles linked this way.
+exec "$compiler" \
+    -target x86_64-sie-ps5 \
+    -fvisibility-nodllstorageclass=default \
+    -isysroot "$sdk_root" \
+    -isystem "$sdk_root/target/include/c++/v1" \
+    -isystem "$sdk_root/target/include" \
+    -fno-stack-protector -fno-plt -femulated-tls \
+    -fdenormal-fp-math=ieee \
+    $lang_flags \
+    "$@"

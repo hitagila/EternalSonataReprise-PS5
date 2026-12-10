@@ -1,0 +1,10 @@
+# Scripts run in WSL or Linux: keep them LF even in a Windows checkout.
+*.sh text eol=lf
+*.py text eol=lf
+*.ini text eol=lf
+*.cmake text eol=lf
+/build.sh text eol=lf
+/port/tools/* text eol=lf
+*.png binary
+*.dds binary
+*.prx binary

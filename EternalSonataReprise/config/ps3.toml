@@ -1,0 +1,218 @@
+# Guest logic the PS3 target needs (ps3_buttons.cpp).
+
+# Layout pass sub_821D5CC0 lays out PS3 button icons (code 25) as the code
+# 24 arrows are, as part of the line's glyphs.
+[[midasm_hook]]
+address = 0x821D6BB8
+name = "EternalSonataPs3IconCase"
+registers = ["r25", "r31"]
+jump_address_on_true = 0x821D6A68
+
+[[midasm_hook]]
+address = 0x821D6AEC
+name = "EternalSonataPs3IconTexture"
+registers = ["r4", "r10"]
+after_instruction = true
+
+[[midasm_hook]]
+address = 0x821D6B8C
+name = "EternalSonataPs3IconColour"
+registers = ["r10", "r27", "r31"]
+
+# Enemy records (ps3_enemies.cpp): the three readers of off_82024100 take the
+# PS3's table, which has the new enemies.
+[[midasm_hook]]
+address = 0x821A0678
+name = "EternalSonataPs3EnemyTable"
+registers = ["r11"]
+after_instruction = true
+
+[[midasm_hook]]
+address = 0x821BD4E4
+name = "EternalSonataPs3EnemyTable"
+registers = ["r11"]
+after_instruction = true
+
+[[midasm_hook]]
+address = 0x821BD7C4
+name = "EternalSonataPs3EnemyTable"
+registers = ["r11"]
+after_instruction = true
+
+# Hit effects (ps3_hit_effects.cpp): the readers of unk_82078B00 take the
+# PS3's table, which has records for the new enemies.
+[[midasm_hook]]
+address = 0x8218E490
+name = "EternalSonataPs3HitEffectsR10"
+registers = ["r10"]
+after_instruction = true
+
+[[midasm_hook]]
+address = 0x8218E52C
+name = "EternalSonataPs3HitEffectsR11"
+registers = ["r11"]
+after_instruction = true
+
+[[midasm_hook]]
+address = 0x8218E6CC
+name = "EternalSonataPs3HitEffectsR10"
+registers = ["r10"]
+after_instruction = true
+
+# The PS3's magic records and display order (ps3_item_tables.cpp)
+[[midasm_hook]]
+address = 0x821E5350
+name = "EternalSonataPs3MagicCount"
+registers = ["r9"]
+after_instruction = true
+
+[[midasm_hook]]
+address = 0x821E948C
+name = "EternalSonataPs3MagicOrder"
+registers = ["r6"]
+after_instruction = true
+
+# The PS3's Music gallery tabs (ps3_music_tabs.cpp): the readers of the tab
+# table take a copy with 64 byte rows.
+[[midasm_hook]]
+address = 0x822268D8
+name = "EternalSonataMusicTabTable"
+registers = ["r23"]
+after_instruction = true
+
+[[midasm_hook]]
+address = 0x822273FC
+name = "EternalSonataMusicTabTable"
+registers = ["r9"]
+after_instruction = true
+
+[[midasm_hook]]
+address = 0x822276A0
+name = "EternalSonataMusicTabTable"
+registers = ["r23"]
+after_instruction = true
+
+[[midasm_hook]]
+address = 0x82227964
+name = "EternalSonataMusicTabTable"
+registers = ["r11"]
+after_instruction = true
+
+[[midasm_hook]]
+address = 0x82226948
+name = "EternalSonataMusicTabStride"
+registers = ["r10"]
+after_instruction = true
+
+[[midasm_hook]]
+address = 0x82226BD4
+name = "EternalSonataMusicTabStride"
+registers = ["r11"]
+after_instruction = true
+
+[[midasm_hook]]
+address = 0x82227410
+name = "EternalSonataMusicTabStride"
+registers = ["r8"]
+after_instruction = true
+
+[[midasm_hook]]
+address = 0x822276F4
+name = "EternalSonataMusicTabStride"
+registers = ["r9"]
+after_instruction = true
+
+[[midasm_hook]]
+address = 0x822277BC
+name = "EternalSonataMusicTabStride"
+registers = ["r10"]
+after_instruction = true
+
+[[midasm_hook]]
+address = 0x82227960
+name = "EternalSonataMusicTabStride"
+registers = ["r9"]
+after_instruction = true
+
+# sub_821FEBC8's track id range check.
+[[midasm_hook]]
+address = 0x821FEBEC
+name = "EternalSonataMusicTrackRange"
+registers = ["r11"]
+after_instruction = true
+
+# The PS3's eighth Piano Music piece (ps3_piano_music.cpp): the readers of the
+# flag id table take an eight entry copy.
+[[midasm_hook]]
+address = 0x8222A1E4
+name = "EternalSonataPianoFlagTable"
+registers = ["r9"]
+after_instruction = true
+
+[[midasm_hook]]
+address = 0x8222AD1C
+name = "EternalSonataPianoFlagTable"
+registers = ["r11"]
+after_instruction = true
+
+[[midasm_hook]]
+address = 0x8222AD38
+name = "EternalSonataPianoFlagTable"
+registers = ["r11"]
+after_instruction = true
+
+[[midasm_hook]]
+address = 0x8222B390
+name = "EternalSonataPianoFlagTable"
+registers = ["r20"]
+after_instruction = true
+
+[[midasm_hook]]
+address = 0x8222B4C0
+name = "EternalSonataPianoFlagTable"
+registers = ["r21"]
+after_instruction = true
+
+[[midasm_hook]]
+address = 0x8222B4A0
+name = "EternalSonataPianoFlagTableEnd"
+registers = ["r11"]
+after_instruction = true
+
+[[midasm_hook]]
+address = 0x8222B550
+name = "EternalSonataPianoFlagTableEnd"
+registers = ["r11"]
+after_instruction = true
+
+# sub_8222A650's two seven row loops.
+[[midasm_hook]]
+address = 0x8222A6E4
+name = "EternalSonataPianoTitleWidthLoop"
+registers = ["r30"]
+jump_address_on_true = 0x8222A6A0
+
+[[midasm_hook]]
+address = 0x8222A87C
+name = "EternalSonataPianoRowLoop"
+registers = ["r27", "r30"]
+jump_address_on_true = 0x8222A758
+
+# sub_8222B570's title art.
+[[midasm_hook]]
+address = 0x8222B614
+name = "EternalSonataPianoArtTable"
+registers = ["r29"]
+after_instruction = true
+
+[[midasm_hook]]
+address = 0x8222B61C
+name = "EternalSonataPianoArtStride"
+registers = ["r11"]
+after_instruction = true
+
+[[midasm_hook]]
+address = 0x8222B82C
+name = "EternalSonataPianoStripRow"
+registers = ["r11"]
+after_instruction = true

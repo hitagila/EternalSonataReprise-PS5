@@ -1,0 +1,102 @@
+cmake_minimum_required(VERSION 3.20)
+project(rcomp VERSION 1.0.0 LANGUAGES C)
+
+if(CMAKE_CURRENT_SOURCE_DIR STREQUAL CMAKE_SOURCE_DIR)
+  set(RCOMP_TOP_LEVEL ON)
+else()
+  set(RCOMP_TOP_LEVEL OFF)
+endif()
+
+option(RCOMP_EXPORT_SYMBOLS "Export rcomp_* from the host executable (for mods)" OFF)
+option(RCOMP_BUILD_TESTS "Build the rcomp tests" ${RCOMP_TOP_LEVEL})
+option(RCOMP_WERROR "Treat warnings in rcomp sources as errors" OFF)
+set(RCOMP_WITH_CURL AUTO CACHE STRING "Use libcurl for the built-in transport on POSIX (AUTO, ON, OFF)")
+set_property(CACHE RCOMP_WITH_CURL PROPERTY STRINGS AUTO ON OFF)
+
+set(RCOMP_SOURCES
+  src/builtin.c
+  src/core.c
+  src/image.c
+  src/platform.c
+  src/spool.c
+  src/util.c)
+set(RCOMP_THIRD_PARTY third_party/qrcodegen/qrcodegen.c)
+
+add_library(rcomp STATIC ${RCOMP_SOURCES} ${RCOMP_THIRD_PARTY})
+add_library(rcomp::rcomp ALIAS rcomp)
+target_include_directories(rcomp
+  PUBLIC $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/include>
+  PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/src ${CMAKE_CURRENT_SOURCE_DIR}/third_party)
+set_target_properties(rcomp PROPERTIES C_STANDARD 11 C_STANDARD_REQUIRED ON C_EXTENSIONS OFF
+  POSITION_INDEPENDENT_CODE ON)
+if(NOT WIN32)
+  set_target_properties(rcomp PROPERTIES C_VISIBILITY_PRESET hidden)
+  # Plain C11 hides POSIX declarations (nanosleep, clock_gettime, ...).
+  target_compile_definitions(rcomp PRIVATE _POSIX_C_SOURCE=200809L _DARWIN_C_SOURCE)
+endif()
+
+# Warnings only for our own sources, never for vendored code.
+if(MSVC)
+  set(_rc_warn /W4)
+  if(RCOMP_WERROR)
+    list(APPEND _rc_warn /WX)
+  endif()
+  target_compile_definitions(rcomp PRIVATE _CRT_SECURE_NO_WARNINGS)
+else()
+  set(_rc_warn -Wall -Wextra)
+  if(RCOMP_WERROR)
+    list(APPEND _rc_warn -Werror)
+  endif()
+endif()
+set_source_files_properties(${RCOMP_SOURCES} PROPERTIES COMPILE_OPTIONS "${_rc_warn}")
+
+if(RCOMP_EXPORT_SYMBOLS)
+  target_compile_definitions(rcomp PRIVATE RCOMP_EXPORT_SYMBOLS)
+  if(APPLE)
+    target_link_options(rcomp INTERFACE -Wl,-export_dynamic)
+  elseif(NOT WIN32)
+    target_link_options(rcomp INTERFACE -Wl,--export-dynamic)
+  endif()
+endif()
+
+if(WIN32)
+  target_sources(rcomp PRIVATE src/transport_winhttp.c)
+  set_source_files_properties(src/transport_winhttp.c PROPERTIES COMPILE_OPTIONS "${_rc_warn}")
+  target_compile_definitions(rcomp PRIVATE RCOMP_HAVE_WINHTTP)
+  target_link_libraries(rcomp PUBLIC winhttp bcrypt)
+else()
+  find_package(Threads REQUIRED)
+  target_link_libraries(rcomp PUBLIC Threads::Threads)
+  if(NOT RCOMP_WITH_CURL STREQUAL "OFF")
+    if(RCOMP_WITH_CURL STREQUAL "ON")
+      find_package(CURL REQUIRED)
+    else()
+      find_package(CURL QUIET)
+    endif()
+    if(CURL_FOUND)
+      target_sources(rcomp PRIVATE src/transport_curl.c)
+      set_source_files_properties(src/transport_curl.c PROPERTIES COMPILE_OPTIONS "${_rc_warn}")
+      target_compile_definitions(rcomp PRIVATE RCOMP_HAVE_CURL)
+      target_link_libraries(rcomp PRIVATE CURL::libcurl)
+    endif()
+  endif()
+endif()
+set_source_files_properties(${RCOMP_THIRD_PARTY} PROPERTIES COMPILE_OPTIONS "-w")
+if(MSVC)
+  set_source_files_properties(${RCOMP_THIRD_PARTY} PROPERTIES COMPILE_OPTIONS "/w")
+endif()
+
+if(RCOMP_BUILD_TESTS)
+  enable_testing()
+  foreach(t unit integration)
+    add_executable(rcomp_test_${t} tests/test_${t}.c)
+    target_link_libraries(rcomp_test_${t} PRIVATE rcomp)
+    target_include_directories(rcomp_test_${t} PRIVATE src)
+    set_target_properties(rcomp_test_${t} PROPERTIES C_STANDARD 11)
+    if(NOT WIN32)
+      target_compile_definitions(rcomp_test_${t} PRIVATE _POSIX_C_SOURCE=200809L)
+    endif()
+    set_source_files_properties(tests/test_${t}.c PROPERTIES COMPILE_OPTIONS "${_rc_warn}")
+    add_test(NAME rcomp_${t} COMMAND rcomp_test_${t})
+  endforeach()
+endif()

@@ -1,0 +1,1857 @@
+# Twelve party slots: the per character arrays move to twelve wide copies
+# (src/engine/party_arrays.cpp), reached through EternalSonataPartyRemap.
+
+[address_remap]
+handler = "EternalSonataPartyRemap"
+# Each array out to its twelfth entry; keep in sync with kRanges.
+ranges = [
+  [0x8243FC08, 0x8243FC3C],  # position, slotbytes
+  [0x8243FCFC, 0x8243FD08],  # charflags
+  [0x8243FD08, 0x82440128],  # stats_live, stats_base, charwords
+  [0x82016150, 0x820167B0],  # template
+  [0x8202CA28, 0x8202CA54],  # camp portraits, two sets
+  [0x82560114, 0x825601A2],  # shop stock list (shop_stock.cpp)
+]
+# Only listed functions are remapped; an unlisted one reads the stale retail
+# copy. Regenerate with scripts/party_remap_functions.py.
+all_functions = false
+functions = [
+  0x820C8378,
+  0x820C9550,
+  0x820DB398,
+  0x820DB8C0,
+  0x820E7640,
+  0x820E78B8,
+  0x820E7948,
+  0x820E7A58,
+  0x820E7A88,
+  0x820E7AC0,
+  0x820E7C90,
+  0x820E7DD8,
+  0x820FA680,
+  0x820FC9F8,
+  0x820FDFC0,
+  0x82105988,
+  0x821059B8,
+  0x8218AA20,
+  0x82190028,
+  0x82196828,
+  0x82196AD0,
+  0x82198260,
+  0x8219B7B8,
+  0x821A03D0,
+  0x821A0628,
+  0x821A2B38,
+  0x821A8FD8,
+  0x821A9F68,
+  0x821ACBF8,
+  0x821BA2B0,
+  0x821BD0D0,
+  0x821BD1C0,
+  0x821BD480,
+  0x821BD778,
+  0x821BE340,
+  0x821BE3D0,
+  0x821C0058,
+  0x821C3B78,
+  0x821C91F0,
+  0x821C9A68,
+  0x821C9B30,
+  0x821C9D78,
+  0x821C9E78,
+  0x821CE4B8,
+  0x821DA8A0,
+  0x821DB538,
+  0x821DB918,
+  0x821DC330,
+  0x821DC3C0,
+  0x821DC5A8,
+  0x821DC880,
+  0x821DC9B0,
+  0x821DCAF8,
+  0x821DCC08,
+  0x821DCDD0,
+  0x821DD108,
+  0x821DD220,
+  0x821DD4D0,
+  0x821DD808,
+  0x821DDD00,
+  0x821DED50,
+  0x821E1608,
+  0x821E3408,
+  0x821E51B0,
+  0x821E5470,
+  0x821E5A38,
+  0x821E5D68,
+  0x821E5F58,
+  0x821E61D0,
+  0x821E6240,
+  0x821E6428,
+  0x821E6580,
+  0x821E6740,
+  0x821E6958,
+  0x821E6AF8,
+  0x821E6BA8,
+  0x821E6D68,
+  0x821E6EA8,
+  0x821E7090,
+  0x821E7138,
+  0x821E7358,
+  0x821E7668,
+  0x821E7898,
+  0x821E7D88,
+  0x821E7F18,
+  0x821E80E0,
+  0x821E8270,
+  0x821E8308,
+  0x821E8390,
+  0x821E8458,
+  0x821E8930,
+  0x821E8A50,
+  0x821E8C78,
+  0x821E8E28,
+  0x821E8F58,
+  0x821E8FE8,
+  0x821E93B0,
+  0x821EBD68,
+  0x821EC050,
+  0x821ED900,
+  0x821EEBD0,
+  0x821EED00,
+  0x821EF0E8,
+  0x821EF560,
+  0x821EF828,
+  0x821F09A0,
+  0x821F0D90,
+  0x821F2228,
+  0x821F2538,
+  0x821F2890,
+  0x821F2BD8,
+  0x821F62B8,
+  0x821F64E0,
+  0x821F6530,
+  0x821F65C8,
+  0x821F66C8,
+  0x821F6DC0,
+  0x821F7F38,
+  0x821F8F78,
+  0x821F9128,
+  0x821F9600,
+  0x821F9BD8,
+  0x821FA7F8,
+  0x821FA908,
+  0x821FAF08,
+  0x821FB808,
+  0x821FB970,
+  0x821FBC80,
+  0x821FBE08,
+  0x821FBFC0,
+  0x821FC1E8,
+  0x821FC330,
+  0x821FC478,
+  0x821FC5C8,
+  0x821FC9A0,
+  0x821FD5E8,
+  0x821FD8B8,
+  0x821FDD68,
+  0x821FE5A8,
+  0x821FE980,
+  0x821FEBC8,
+  0x821FF258,
+  0x821FFB20,
+  0x821FFC48,
+  0x821FFEF8,
+  0x821FFFD8,
+  0x82200148,
+  0x822001A0,
+  0x82200220,
+  0x82200298,
+  0x82200340,
+  0x822003B8,
+  0x82200468,
+  0x822004E0,
+  0x82200FE8,
+  0x82201558,
+  0x82201620,
+  0x82201DA8,
+  0x82201FB0,
+  0x82202358,
+  0x82202550,
+  0x822028C8,
+  0x82202CB0,
+  0x82203180,
+  0x822033D8,
+  0x82203488,
+  0x822037B8,
+  0x822038C0,
+  0x82203968,
+  0x82205200,
+  0x822056F8,
+  0x822057D8,
+  0x82206028,
+  0x822062D0,
+  0x82206370,
+  0x822064A0,
+  0x82206728,
+  0x822067D8,
+  0x82206998,
+  0x82206A48,
+  0x82206AF8,
+  0x82206EF0,
+  0x82206FF8,
+  0x822070C0,
+  0x82207510,
+  0x822076A8,
+  0x822078A8,
+  0x82207A88,
+  0x822087F8,
+  0x82208980,
+  0x82209478,
+  0x82209758,
+  0x82209920,
+  0x82209BA0,
+  0x82209E80,
+  0x82209FB0,
+  0x8220A588,
+  0x8220CDA8,
+  0x8220CED8,
+  0x8220D178,
+  0x8220D390,
+  0x8220D4C0,
+  0x8220D6E0,
+  0x8220D888,
+  0x8220DB50,
+  0x8220DE18,
+  0x8220DEC8,
+  0x8220E110,
+  0x8220E1F8,
+  0x8220E550,
+  0x8220E7C0,
+  0x8220EEE0,
+  0x8220F4A8,
+  0x82212668,
+  0x822129C8,
+  0x82212C80,
+  0x82213028,
+  0x822131B0,
+  0x82213B40,
+  0x82213EB8,
+  0x82213FD8,
+  0x822142C8,
+  0x82214540,
+  0x822146D8,
+  0x822148C8,
+  0x82214BC8,
+  0x82214DB8,
+  0x82214FE8,
+  0x82215330,
+  0x82215498,
+  0x82215848,
+  0x82215A58,
+  0x82215B00,
+  0x82215EA8,
+  0x82215F48,
+  0x822160E8,
+  0x82216218,
+  0x8221B398,
+  0x8221B460,
+  0x8221B5A0,
+  0x82222438,
+  0x822226E0,
+  0x82222878,
+  0x82222940,
+  0x82222EF8,
+  0x82222FB0,
+  0x82223570,
+  0x822238D8,
+  0x82223E28,
+  0x822241C0,
+  0x82224388,
+  0x82224490,
+  0x82224C48,
+  0x82225258,
+  0x82225578,
+  0x822257E8,
+  0x82225C28,
+  0x82225D38,
+  0x82225DF8,
+  0x82225EC8,
+  0x82225F50,
+  0x82225FE0,
+  0x822260D8,
+  0x82226350,
+  0x822265C8,
+  0x82226778,
+  0x82226858,
+  0x82226CC8,
+  0x822270C8,
+  0x82227188,
+  0x82227288,
+  0x822273A0,
+  0x82227630,
+  0x822278A0,
+  0x82227CB0,
+  0x82227F08,
+  0x82228078,
+  0x822282D8,
+  0x82228410,
+  0x82228910,
+  0x822289C8,
+  0x82228DF8,
+  0x82229098,
+  0x82229148,
+  0x82229648,
+  0x822296F8,
+  0x82229FC0,
+  0x8222A0A0,
+  0x8222A168,
+  0x8222A2A8,
+  0x8222A470,
+  0x8222A650,
+  0x8222A898,
+  0x8222ADD0,
+  0x8222AEA8,
+  0x8222AFE0,
+  0x8222B178,
+  0x8222B260,
+  0x8222B348,
+  0x8222B570,
+  0x8222B8D8,
+  0x8222B968,
+  0x8222BF40,
+  0x8222C190,
+  0x8222C330,
+  0x8222C538,
+  0x8222C5F8,
+  0x8222C898,
+  0x8222CBB8,
+  0x8222CCF8,
+  0x8222CE50,
+  0x8222D070,
+  0x8222D5E8,
+  0x8222DC30,
+  0x8222DD18,
+  0x8222DE60,
+  0x8222E010,
+  0x8222E290,
+  0x8222E430,
+  0x8222E5C8,
+  0x8222E7B8,
+  0x8222E9C0,
+  0x8222EB78,
+  0x8222F130,
+  0x8222F690,
+  0x8222F778,
+  0x8222F8A8,
+  0x8222FD08,
+  0x8222FFE8,
+  0x82230560,
+  0x82230658,
+  0x82230B68,
+  0x82230DD0,
+  0x82230ED0,
+  0x82231978,
+  0x82231E08,
+  0x82231F30,
+  0x822325E0,
+  0x82232C10,
+  0x82233B38,
+  0x82233F40,
+  0x82234290,
+  0x82234408,
+  0x82234908,
+  0x82234BF0,
+  0x82234E28,
+  0x82234EC8,
+  0x822351F8,
+  0x822352F8,
+  0x82235878,
+  0x82236508,
+  0x822365B8,
+  0x82236678,
+  0x82236810,
+  0x82236A58,
+  0x82236CD0,
+  0x82236FA8,
+  0x822372B0,
+  0x82237448,
+  0x82237880,
+  0x82237A68,
+  0x822388D8,
+  0x822391F8,
+  0x822399A8,
+  0x8223A030,
+  0x8223A190,
+  0x8223A3F8,
+  0x8223A618,
+  0x8223A838,
+  0x8223B288,
+  0x8223B2F8,
+  0x8223B3E8,
+  0x8223EC38,
+  0x8223EC88,
+  0x8223ECF0,
+  0x8223ED60,
+  0x8223EDC8,
+  0x8223EE88,
+  0x8223EF18,
+  0x8223F058,
+  0x8223F0A8,
+  0x8223F118,
+  0x8223F188,
+  0x8223F3C0,
+  0x8223F898,
+  0x8223FA68,
+  0x8223FB78,
+  0x82240460,
+  0x82240AF8,
+  0x82240EE8,
+  0x82241108,
+  0x82241190,
+  0x822417C0,
+  0x82241FF0,
+  0x822420F0,
+  0x82242598,
+  0x822426F8,
+  0x82242988,
+  0x82242B38,
+  0x822430D0,
+  0x82243C68,
+  0x82243E88,
+  0x822442A0,
+  0x82244530,
+  0x82245348,
+  0x82245598,
+  0x82245638,
+  0x82245CE0,
+  0x82245E38,
+  0x82246618,
+  0x82246838,
+  0x82246BA0,
+  0x82246E80,
+  0x82246F70,
+  0x82247240,
+  0x822475F8,
+  0x82247810,
+  0x822478B0,
+  0x822479A8,
+  0x82247A78,
+  0x82247B10,
+  0x82247B88,
+  0x82247D50,
+  0x82248998,
+  0x82248B08,
+  0x822E7048,
+]
+
+# Ten character bounds raised to twelve (src/engine/party_bounds.cpp)
+# Resets: clear position[10..11] after position[9], widen the slotbytes clear
+[[midasm_hook]]
+address = 0x821E5AA0
+name = "PartyClearExtraPositions"
+after_instruction = true
+[[midasm_hook]]
+address = 0x821E5C10
+name = "PartyCount"
+registers = ["r10"]
+after_instruction = true
+[[midasm_hook]]
+address = 0x821E5DB4
+name = "PartyClearExtraPositions"
+after_instruction = true
+[[midasm_hook]]
+address = 0x821E5DCC
+name = "PartyCount"
+registers = ["r11"]
+after_instruction = true
+[[midasm_hook]]
+address = 0x821E5FE4
+name = "PartyClearExtraPositions"
+after_instruction = true
+[[midasm_hook]]
+address = 0x821E60BC
+name = "PartyCount"
+registers = ["r10"]
+after_instruction = true
+[[midasm_hook]]
+address = 0x820FE084
+name = "PartyClearExtraPositions"
+after_instruction = true
+[[midasm_hook]]
+address = 0x820FE020
+name = "PartyCount"
+registers = ["r11"]
+after_instruction = true
+[[midasm_hook]]
+address = 0x820FE1A0
+name = "PartyCount"
+registers = ["r10"]
+after_instruction = true
+[[midasm_hook]]
+address = 0x821DD5E8
+name = "PartyClearExtraPositions"
+after_instruction = true
+[[midasm_hook]]
+address = 0x821DD70C
+name = "PartyCount"
+registers = ["r10"]
+after_instruction = true
+
+# sub_821E7138: initial stats for every character
+[[midasm_hook]]
+address = 0x821E7190
+name = "PartyCount"
+registers = ["r21"]
+after_instruction = true
+# sub_821E7358: clears the award queues
+[[midasm_hook]]
+address = 0x821E7628
+name = "PartyCount"
+registers = ["r10"]
+after_instruction = true
+[[midasm_hook]]
+address = 0x821E7648
+name = "PartyCount"
+registers = ["r10"]
+after_instruction = true
+# sub_821E7668: award queue scan, then a character id gate
+[[midasm_hook]]
+address = 0x821E7690
+name = "PartyCompareCount"
+registers = ["cr6", "r31"]
+after_instruction = true
+[[midasm_hook]]
+address = 0x821E76F4
+name = "PartyCompareCount"
+registers = ["cr6", "r11"]
+after_instruction = true
+# sub_821E7898: stats recompute gate
+[[midasm_hook]]
+address = 0x821E78AC
+name = "PartyCompareCount"
+registers = ["cr6", "r11"]
+after_instruction = true
+# sub_821E7D88: award queue append
+[[midasm_hook]]
+address = 0x821E7EB0
+name = "PartyCompareCount"
+registers = ["cr6", "r30"]
+after_instruction = true
+# sub_821E7F18: bench EXP, member count and position search
+[[midasm_hook]]
+address = 0x821E7F4C
+name = "PartyEndU32"
+registers = ["r9"]
+after_instruction = true
+[[midasm_hook]]
+address = 0x821E7FB0
+name = "PartyEndU32"
+registers = ["r8"]
+after_instruction = true
+
+# Script natives
+[[midasm_hook]]
+address = 0x820E7A64
+name = "PartyCount"
+registers = ["r10"]
+after_instruction = true
+[[midasm_hook]]
+address = 0x820E7AAC
+name = "PartyEndU32"
+registers = ["r9"]
+after_instruction = true
+[[midasm_hook]]
+address = 0x820E7B20
+name = "PartyCompareLimit"
+registers = ["cr6", "r6"]
+after_instruction = true
+
+# sub_821DD808: camp party layout, member count and position searches
+[[midasm_hook]]
+address = 0x821DD864
+name = "PartyEndU32"
+registers = ["r8"]
+after_instruction = true
+[[midasm_hook]]
+address = 0x821DD97C
+name = "PartyEndU32"
+registers = ["r10"]
+after_instruction = true
+[[midasm_hook]]
+address = 0x821DD9DC
+name = "PartyEndU32"
+registers = ["r10"]
+after_instruction = true
+[[midasm_hook]]
+address = 0x821DDA3C
+name = "PartyEndU32"
+registers = ["r10"]
+after_instruction = true
+[[midasm_hook]]
+address = 0x821DDA8C
+name = "PartyEndU32"
+registers = ["r10"]
+after_instruction = true
+[[midasm_hook]]
+address = 0x821DDAF4
+name = "PartyEndU32"
+registers = ["r10"]
+after_instruction = true
+[[midasm_hook]]
+address = 0x821DDB64
+name = "PartyEndU32"
+registers = ["r10"]
+after_instruction = true
+[[midasm_hook]]
+address = 0x821DDBE4
+name = "PartyEndU32"
+registers = ["r10"]
+after_instruction = true
+[[midasm_hook]]
+address = 0x821DDC4C
+name = "PartyEndU32"
+registers = ["r10"]
+after_instruction = true
+[[midasm_hook]]
+address = 0x821DDCC0
+name = "PartyEndU32"
+registers = ["r10"]
+after_instruction = true
+# sub_821DD808: past ten members, the ten member layout (shows positions 1..10)
+[[midasm_hook]]
+address = 0x821DD940
+name = "PartyLayoutTen"
+registers = ["cr6", "r27"]
+after_instruction = true
+
+# sub_821ED900: return sidecar health fills to the retail teardown loop
+[[midasm_hook]]
+address = 0x821EDFE4
+name = "PartyAppendExtraHealthBars"
+registers = ["r11"]
+after_instruction = true
+[[midasm_hook]]
+address = 0x821EE0CC
+name = "PartyExtraHealthBarTeardownLimit"
+registers = ["cr6", "r28"]
+after_instruction = true
+
+# sub_821F9128: item gauge layout by member count (11+ take its fallback)
+[[midasm_hook]]
+address = 0x821F9160
+name = "PartyEndU32"
+registers = ["r9"]
+after_instruction = true
+# sub_821F8F78, sub_821F9600: heal-all item; members counted twelve wide but
+# targeted ten wide (the use struct has ten slots); party_camp_menu.cpp heals
+# positions 11 and 12
+[[midasm_hook]]
+address = 0x821F9020
+name = "PartyClampCount"
+registers = ["r30"]
+after_instruction = true
+[[midasm_hook]]
+address = 0x821F9028
+name = "PartyEndU32"
+registers = ["r10"]
+after_instruction = true
+[[midasm_hook]]
+address = 0x821F9084
+name = "PartyEndU32"
+registers = ["r9"]
+after_instruction = true
+[[midasm_hook]]
+address = 0x821F9650
+name = "PartyClampCount"
+registers = ["r10"]
+after_instruction = true
+[[midasm_hook]]
+address = 0x821F9660
+name = "PartyEndU32"
+registers = ["r10"]
+after_instruction = true
+# sub_821F9128: single target heal, past ten members the ten member children
+[[midasm_hook]]
+address = 0x821F9254
+name = "PartyLayoutTen"
+registers = ["cr6", "r5"]
+after_instruction = true
+# sub_822148C8: field item target, position search
+[[midasm_hook]]
+address = 0x822149BC
+name = "PartyEndU32"
+registers = ["r7"]
+after_instruction = true
+
+# UI functions: position searches widen, member counts widen but stop at ten
+# (the menus have ten slot elements)
+# sub_82236FA8: status menu
+[[midasm_hook]]
+address = 0x82236FFC
+name = "PartyEndU32"
+registers = ["r7"]
+after_instruction = true
+[[midasm_hook]]
+address = 0x8223710C
+name = "PartyEndU32"
+registers = ["r10"]
+after_instruction = true
+[[midasm_hook]]
+address = 0x82237118
+name = "PartyClampCount"
+registers = ["r25"]
+[[midasm_hook]]
+address = 0x82237154
+name = "PartyEndU32"
+registers = ["r9"]
+after_instruction = true
+# sub_822372B0: status menu
+[[midasm_hook]]
+address = 0x8223737C
+name = "PartyEndU32"
+registers = ["r10"]
+after_instruction = true
+[[midasm_hook]]
+address = 0x82237388
+name = "PartyClampCount"
+registers = ["r27"]
+[[midasm_hook]]
+address = 0x822373BC
+name = "PartyEndU32"
+registers = ["r9"]
+after_instruction = true
+# sub_82237448: status menu
+[[midasm_hook]]
+address = 0x82237550
+name = "PartyEndU32"
+registers = ["r10"]
+after_instruction = true
+[[midasm_hook]]
+address = 0x8223755C
+name = "PartyClampCount"
+registers = ["r27"]
+[[midasm_hook]]
+address = 0x82237588
+name = "PartyEndU32"
+registers = ["r9"]
+after_instruction = true
+[[midasm_hook]]
+address = 0x82237664
+name = "PartyEndU32"
+registers = ["r6"]
+after_instruction = true
+# sub_82237880: line-up page by rows of three
+[[midasm_hook]]
+address = 0x822378F0
+name = "PartyEndU32"
+registers = ["r8"]
+after_instruction = true
+[[midasm_hook]]
+address = 0x822378FC
+name = "PartyClampCount"
+registers = ["r9"]
+[[midasm_hook]]
+address = 0x822379F0
+name = "PartyEndU32"
+registers = ["r8"]
+after_instruction = true
+[[midasm_hook]]
+address = 0x822379FC
+name = "PartyClampCount"
+registers = ["r9"]
+# sub_82237A68, sub_822388D8, sub_822391F8, sub_822399A8: line-up pages, position searches
+[[midasm_hook]]
+address = 0x82237B08
+name = "PartyEndU32"
+registers = ["r7"]
+after_instruction = true
+[[midasm_hook]]
+address = 0x82237B38
+name = "PartyEndU32"
+registers = ["r7"]
+after_instruction = true
+[[midasm_hook]]
+address = 0x82238948
+name = "PartyEndU32"
+registers = ["r7"]
+after_instruction = true
+[[midasm_hook]]
+address = 0x82238978
+name = "PartyEndU32"
+registers = ["r7"]
+after_instruction = true
+[[midasm_hook]]
+address = 0x82239268
+name = "PartyEndU32"
+registers = ["r7"]
+after_instruction = true
+[[midasm_hook]]
+address = 0x82239298
+name = "PartyEndU32"
+registers = ["r7"]
+after_instruction = true
+[[midasm_hook]]
+address = 0x82239A18
+name = "PartyEndU32"
+registers = ["r7"]
+after_instruction = true
+[[midasm_hook]]
+address = 0x82239A48
+name = "PartyEndU32"
+registers = ["r7"]
+after_instruction = true
+# sub_8223A838: line-up page by member count
+[[midasm_hook]]
+address = 0x8223A93C
+name = "PartyEndU32"
+registers = ["r8"]
+after_instruction = true
+[[midasm_hook]]
+address = 0x8223A948
+name = "PartyClampCount"
+registers = ["r9"]
+[[midasm_hook]]
+address = 0x8223AB90
+name = "PartyEndU32"
+registers = ["r8"]
+after_instruction = true
+[[midasm_hook]]
+address = 0x8223AB9C
+name = "PartyClampCount"
+registers = ["r9"]
+[[midasm_hook]]
+address = 0x8223AD98
+name = "PartyEndU32"
+registers = ["r8"]
+after_instruction = true
+[[midasm_hook]]
+address = 0x8223ADA4
+name = "PartyClampCount"
+registers = ["r9"]
+[[midasm_hook]]
+address = 0x8223AF74
+name = "PartyEndU32"
+registers = ["r8"]
+after_instruction = true
+[[midasm_hook]]
+address = 0x8223AF80
+name = "PartyClampCount"
+registers = ["r9"]
+# sub_82230658: status page, cycling through members
+[[midasm_hook]]
+address = 0x82230768
+name = "PartyEndU32"
+registers = ["r9"]
+after_instruction = true
+[[midasm_hook]]
+address = 0x822307A8
+name = "PartyEndU32"
+registers = ["r7"]
+after_instruction = true
+[[midasm_hook]]
+address = 0x822308E8
+name = "PartyEndU32"
+registers = ["r9"]
+after_instruction = true
+[[midasm_hook]]
+address = 0x82230940
+name = "PartyEndU32"
+registers = ["r8"]
+after_instruction = true
+
+# sub_82232C10: status page content for one character
+[[midasm_hook]]
+address = 0x82232C64
+name = "PartyCompareCount"
+registers = ["cr6", "r20"]
+after_instruction = true
+[[midasm_hook]]
+address = 0x82232D2C
+name = "PartyStatusPortrait"
+registers = ["r4", "r20"]
+after_instruction = true
+[[midasm_hook]]
+address = 0x82232DE8
+name = "PartyStatusPortrait"
+registers = ["r4", "r20"]
+after_instruction = true
+[[midasm_hook]]
+address = 0x822333B4
+name = "PartyStatusNameSid"
+registers = ["r4"]
+after_instruction = true
+[[midasm_hook]]
+address = 0x82230418
+name = "PartyStatusSelection"
+registers = ["r3"]
+# sub_82236810: single member check
+[[midasm_hook]]
+address = 0x82236A10
+name = "PartyEndU32"
+registers = ["r8"]
+after_instruction = true
+# sub_82241190, sub_822028C8, sub_8221B5A0: position searches
+[[midasm_hook]]
+address = 0x822413EC
+name = "PartyEndU32"
+registers = ["r8"]
+after_instruction = true
+[[midasm_hook]]
+address = 0x822029E4
+name = "PartyEndU32"
+registers = ["r9"]
+after_instruction = true
+[[midasm_hook]]
+address = 0x8221B680
+name = "PartyEndU32"
+registers = ["r24"]
+after_instruction = true
+# sub_8221B5A0: item target list, ten member loop runs to 11 and 12
+[[midasm_hook]]
+address = 0x8221CFD8
+name = "PartyCompareMemberCount"
+registers = ["cr6", "r5"]
+after_instruction = true
+# sub_8221B5A0, the shorter layouts: position searches
+[[midasm_hook]]
+address = 0x8221D09C
+name = "PartyEndU32"
+registers = ["r14"]
+after_instruction = true
+[[midasm_hook]]
+address = 0x8221EDD4
+name = "PartyEndU32"
+registers = ["r14"]
+after_instruction = true
+[[midasm_hook]]
+address = 0x8222137C
+name = "PartyEndU32"
+registers = ["r14"]
+after_instruction = true
+# the plain names of the ten member layout and the seven to nine lower rows
+[[midasm_hook]]
+address = 0x8221B7D4
+name = "PartyPlainNameSid"
+registers = ["r8"]
+[[midasm_hook]]
+address = 0x8221BAF8
+name = "PartyPlainNameSid"
+registers = ["r9"]
+[[midasm_hook]]
+address = 0x8221BD6C
+name = "PartyPlainNameSid"
+registers = ["r8"]
+[[midasm_hook]]
+address = 0x8221BFB4
+name = "PartyPlainNameSid"
+registers = ["r9"]
+[[midasm_hook]]
+address = 0x8221C168
+name = "PartyPlainNameSid"
+registers = ["r8"]
+[[midasm_hook]]
+address = 0x8221C2FC
+name = "PartyPlainNameSid"
+registers = ["r9"]
+[[midasm_hook]]
+address = 0x8221C4AC
+name = "PartyPlainNameSid"
+registers = ["r8"]
+[[midasm_hook]]
+address = 0x8221C648
+name = "PartyPlainNameSid"
+registers = ["r9"]
+[[midasm_hook]]
+address = 0x8221C804
+name = "PartyPlainNameSid"
+registers = ["r8"]
+[[midasm_hook]]
+address = 0x8221C998
+name = "PartyPlainNameSid"
+registers = ["r9"]
+[[midasm_hook]]
+address = 0x8221CB4C
+name = "PartyPlainNameSid"
+registers = ["r8"]
+[[midasm_hook]]
+address = 0x8221CCE0
+name = "PartyPlainNameSid"
+registers = ["r9"]
+[[midasm_hook]]
+address = 0x8221D53C
+name = "PartyPlainNameSid"
+registers = ["r10"]
+[[midasm_hook]]
+address = 0x8221DBD4
+name = "PartyPlainNameSid"
+registers = ["r10"]
+[[midasm_hook]]
+address = 0x8221DF7C
+name = "PartyPlainNameSid"
+registers = ["r10"]
+[[midasm_hook]]
+address = 0x8221E2D0
+name = "PartyPlainNameSid"
+registers = ["r10"]
+[[midasm_hook]]
+address = 0x8221E5D8
+name = "PartyPlainNameSid"
+registers = ["r10"]
+[[midasm_hook]]
+address = 0x8221EA30
+name = "PartyPlainNameSid"
+registers = ["r10"]
+# the ruby name for 11 and 12 in the seven to nine top row and four to six
+[[midasm_hook]]
+address = 0x8221D1B0
+name = "PartyRubyNameIndexCompare"
+registers = ["cr6", "r11"]
+after_instruction = true
+[[midasm_hook]]
+address = 0x8221D844
+name = "PartyRubyNameIndexCompare"
+registers = ["cr6", "r11"]
+after_instruction = true
+[[midasm_hook]]
+address = 0x8221DDEC
+name = "PartyRubyNameIndexCompare"
+registers = ["cr6", "r11"]
+after_instruction = true
+[[midasm_hook]]
+address = 0x8221E0E0
+name = "PartyRubyNameIndexCompare"
+registers = ["cr6", "r11"]
+after_instruction = true
+[[midasm_hook]]
+address = 0x8221E448
+name = "PartyRubyNameIndexCompare"
+registers = ["cr6", "r11"]
+after_instruction = true
+[[midasm_hook]]
+address = 0x8221E734
+name = "PartyRubyNameIndexCompare"
+registers = ["cr6", "r11"]
+after_instruction = true
+[[midasm_hook]]
+address = 0x8221D1CC
+name = "PartyRubyNameSid"
+registers = ["r11"]
+after_instruction = true
+[[midasm_hook]]
+address = 0x8221D860
+name = "PartyRubyNameSid"
+registers = ["r11"]
+after_instruction = true
+[[midasm_hook]]
+address = 0x8221DE08
+name = "PartyRubyNameSid"
+registers = ["r11"]
+after_instruction = true
+[[midasm_hook]]
+address = 0x8221E0FC
+name = "PartyRubyNameSid"
+registers = ["r11"]
+after_instruction = true
+[[midasm_hook]]
+address = 0x8221E464
+name = "PartyRubyNameSid"
+registers = ["r11"]
+after_instruction = true
+[[midasm_hook]]
+address = 0x8221E750
+name = "PartyRubyNameSid"
+registers = ["r11"]
+after_instruction = true
+[[midasm_hook]]
+address = 0x8221EEEC
+name = "PartyRubyNameIndexCompare"
+registers = ["cr6", "r8"]
+after_instruction = true
+[[midasm_hook]]
+address = 0x8221F318
+name = "PartyRubyNameIndexCompare"
+registers = ["cr6", "r8"]
+after_instruction = true
+[[midasm_hook]]
+address = 0x8221F668
+name = "PartyRubyNameIndexCompare"
+registers = ["cr6", "r8"]
+after_instruction = true
+[[midasm_hook]]
+address = 0x8221FA6C
+name = "PartyRubyNameIndexCompare"
+registers = ["cr6", "r8"]
+after_instruction = true
+[[midasm_hook]]
+address = 0x8221FCE8
+name = "PartyRubyNameIndexCompare"
+registers = ["cr6", "r8"]
+after_instruction = true
+[[midasm_hook]]
+address = 0x8222006C
+name = "PartyRubyNameIndexCompare"
+registers = ["cr6", "r8"]
+after_instruction = true
+[[midasm_hook]]
+address = 0x82220374
+name = "PartyRubyNameIndexCompare"
+registers = ["cr6", "r8"]
+after_instruction = true
+[[midasm_hook]]
+address = 0x822205D0
+name = "PartyRubyNameIndexCompare"
+registers = ["cr6", "r8"]
+after_instruction = true
+[[midasm_hook]]
+address = 0x82220848
+name = "PartyRubyNameIndexCompare"
+registers = ["cr6", "r8"]
+after_instruction = true
+[[midasm_hook]]
+address = 0x82220AA0
+name = "PartyRubyNameIndexCompare"
+registers = ["cr6", "r8"]
+after_instruction = true
+[[midasm_hook]]
+address = 0x82220D14
+name = "PartyRubyNameIndexCompare"
+registers = ["cr6", "r8"]
+after_instruction = true
+[[midasm_hook]]
+address = 0x82220F64
+name = "PartyRubyNameIndexCompare"
+registers = ["cr6", "r8"]
+after_instruction = true
+[[midasm_hook]]
+address = 0x8221EF08
+name = "PartyRubyNameSid"
+registers = ["r10"]
+after_instruction = true
+[[midasm_hook]]
+address = 0x8221F334
+name = "PartyRubyNameSid"
+registers = ["r10"]
+after_instruction = true
+[[midasm_hook]]
+address = 0x8221F684
+name = "PartyRubyNameSid"
+registers = ["r10"]
+after_instruction = true
+[[midasm_hook]]
+address = 0x8221FA88
+name = "PartyRubyNameSid"
+registers = ["r10"]
+after_instruction = true
+[[midasm_hook]]
+address = 0x8221FD04
+name = "PartyRubyNameSid"
+registers = ["r10"]
+after_instruction = true
+[[midasm_hook]]
+address = 0x82220088
+name = "PartyRubyNameSid"
+registers = ["r10"]
+after_instruction = true
+[[midasm_hook]]
+address = 0x82220390
+name = "PartyRubyNameSid"
+registers = ["r10"]
+after_instruction = true
+[[midasm_hook]]
+address = 0x822205EC
+name = "PartyRubyNameSid"
+registers = ["r10"]
+after_instruction = true
+[[midasm_hook]]
+address = 0x82220864
+name = "PartyRubyNameSid"
+registers = ["r10"]
+after_instruction = true
+[[midasm_hook]]
+address = 0x82220ABC
+name = "PartyRubyNameSid"
+registers = ["r10"]
+after_instruction = true
+[[midasm_hook]]
+address = 0x82220D30
+name = "PartyRubyNameSid"
+registers = ["r10"]
+after_instruction = true
+[[midasm_hook]]
+address = 0x82220F80
+name = "PartyRubyNameSid"
+registers = ["r10"]
+after_instruction = true
+# one to three: sub_821DDD00's portraits, and the ruby names
+[[midasm_hook]]
+address = 0x82221414
+name = "PartyPanelPortraitCrs"
+registers = ["r3", "r4"]
+jump_address_on_true = 0x82221530
+[[midasm_hook]]
+address = 0x82221534
+name = "PartyPanelTextType"
+registers = ["r4"]
+after_instruction = true
+[[midasm_hook]]
+address = 0x82221418
+name = "PartyTargetPortraitSrn"
+registers = ["r3"]
+jump_address_on_true = 0x822214DC
+[[midasm_hook]]
+address = 0x8222141C
+name = "PartyPanelAsJazz"
+registers = ["r3"]
+jump_address_on_true = 0x822214C8
+[[midasm_hook]]
+address = 0x82221420
+name = "PartyPanelAsMarch"
+registers = ["r3"]
+jump_address_on_true = 0x8222143C
+# Once each case has stored the panel's image at 4(r11), r9 = c - 1
+[[midasm_hook]]
+address = 0x8222144C
+name = "PartyTargetPanelCostume"
+registers = ["r9", "r11"]
+[[midasm_hook]]
+address = 0x822214A4
+name = "PartyTargetPanelCostume"
+registers = ["r9", "r11"]
+[[midasm_hook]]
+address = 0x822214F0
+name = "PartyTargetPanelCostume"
+registers = ["r9", "r11"]
+[[midasm_hook]]
+address = 0x82221538
+name = "PartyTargetPanelCostume"
+registers = ["r9", "r11"]
+[[midasm_hook]]
+address = 0x822215C4
+name = "PartyRubyNameSid"
+registers = ["r10"]
+after_instruction = true
+[[midasm_hook]]
+address = 0x822218AC
+name = "PartyRubyNameSid"
+registers = ["r10"]
+after_instruction = true
+[[midasm_hook]]
+address = 0x82221BC8
+name = "PartyRubyNameSid"
+registers = ["r10"]
+after_instruction = true
+[[midasm_hook]]
+address = 0x82221D4C
+name = "PartyRubyNameSid"
+registers = ["r10"]
+after_instruction = true
+[[midasm_hook]]
+address = 0x82221ED0
+name = "PartyRubyNameSid"
+registers = ["r10"]
+after_instruction = true
+[[midasm_hook]]
+address = 0x82222074
+name = "PartyRubyNameSid"
+registers = ["r10"]
+after_instruction = true
+# sub_8221B460: member list for the item target menu
+[[midasm_hook]]
+address = 0x8221B4AC
+name = "PartyEndU32"
+registers = ["r6"]
+after_instruction = true
+[[midasm_hook]]
+address = 0x8221B4BC
+name = "PartyClampCount"
+registers = ["r31"]
+# sub_82222438: item target highlight over each member panel, 11 and 12 too,
+# only those a heal-all item healed
+[[midasm_hook]]
+address = 0x822224C8
+name = "PartyEndU32"
+registers = ["r9"]
+after_instruction = true
+[[midasm_hook]]
+address = 0x82222510
+name = "PartyHealFlashSkip"
+registers = ["r30"]
+jump_address_on_true = 0x822225BC
+# sub_822226E0: pulses those highlights, ten handles in
+[[midasm_hook]]
+address = 0x822227C4
+name = "PartyCompareWordEnd"
+registers = ["cr6", "r31"]
+after_instruction = true
+# sub_821FAF08, the shop's stats preview (party_shop_menu.cpp): list entries
+# past ten, then the previewed character's name
+[[midasm_hook]]
+address = 0x821FAFDC
+name = "PartyShopListEntry"
+registers = ["r28", "r10"]
+after_instruction = true
+[[midasm_hook]]
+address = 0x821FAFEC
+name = "PartyPlainNameSid"
+registers = ["r4"]
+after_instruction = true
+# Script native: character gate 1..10
+[[midasm_hook]]
+address = 0x820E7CB4
+name = "PartyCompareLimit"
+registers = ["cr6", "r11"]
+after_instruction = true
+
+# Camp member panels, characters 11 and 12 (src/engine/party_camp_menu.cpp)
+# sub_821DDD00, one to three members: portrait, then the name per language
+[[midasm_hook]]
+address = 0x821DDDB0
+name = "PartyPanelPortraitCrs"
+registers = ["r4", "r10"]
+jump_address_on_true = 0x821DDEE4
+[[midasm_hook]]
+address = 0x821DDEE8
+name = "PartyPanelTextType"
+registers = ["r10"]
+after_instruction = true
+[[midasm_hook]]
+address = 0x821DDDB4
+name = "PartyPanelPortraitSrn"
+registers = ["r4", "r3", "r30"]
+jump_address_on_true = 0x821DDEC0
+[[midasm_hook]]
+address = 0x821DDDB8
+name = "PartyPanelAsJazz"
+registers = ["r4"]
+jump_address_on_true = 0x821DDE9C
+[[midasm_hook]]
+address = 0x821DDDBC
+name = "PartyPanelAsMarch"
+registers = ["r4"]
+jump_address_on_true = 0x821DDDD8
+[[midasm_hook]]
+address = 0x821DDFB0
+name = "PartyRubyNameSid"
+registers = ["r4"]
+after_instruction = true
+[[midasm_hook]]
+address = 0x821DE298
+name = "PartyRubyNameSid"
+registers = ["r4"]
+after_instruction = true
+[[midasm_hook]]
+address = 0x821DE4F8
+name = "PartyRubyNameSid"
+registers = ["r4"]
+after_instruction = true
+[[midasm_hook]]
+address = 0x821DE68C
+name = "PartyRubyNameSid"
+registers = ["r4"]
+after_instruction = true
+[[midasm_hook]]
+address = 0x821DE820
+name = "PartyRubyNameSid"
+registers = ["r4"]
+after_instruction = true
+[[midasm_hook]]
+address = 0x821DE9B8
+name = "PartyRubyNameSid"
+registers = ["r4"]
+after_instruction = true
+
+# sub_821DED50 (four to six members) and sub_821E1608 (seven to nine): the
+# ruby name for 11 and 12, per language
+[[midasm_hook]]
+address = 0x821DEEA4
+name = "PartyRubyNameCompare"
+registers = ["cr6", "r4"]
+after_instruction = true
+[[midasm_hook]]
+address = 0x821DF2B4
+name = "PartyRubyNameCompare"
+registers = ["cr6", "r4"]
+after_instruction = true
+[[midasm_hook]]
+address = 0x821DF5F4
+name = "PartyRubyNameCompare"
+registers = ["cr6", "r4"]
+after_instruction = true
+[[midasm_hook]]
+address = 0x821DF9FC
+name = "PartyRubyNameCompare"
+registers = ["cr6", "r4"]
+after_instruction = true
+[[midasm_hook]]
+address = 0x821DFD3C
+name = "PartyRubyNameCompare"
+registers = ["cr6", "r4"]
+after_instruction = true
+[[midasm_hook]]
+address = 0x821E0134
+name = "PartyRubyNameCompare"
+registers = ["cr6", "r4"]
+after_instruction = true
+[[midasm_hook]]
+address = 0x821E0468
+name = "PartyRubyNameCompare"
+registers = ["cr6", "r4"]
+after_instruction = true
+[[midasm_hook]]
+address = 0x821E0700
+name = "PartyRubyNameCompare"
+registers = ["cr6", "r4"]
+after_instruction = true
+[[midasm_hook]]
+address = 0x821E09BC
+name = "PartyRubyNameCompare"
+registers = ["cr6", "r4"]
+after_instruction = true
+[[midasm_hook]]
+address = 0x821E0C50
+name = "PartyRubyNameCompare"
+registers = ["cr6", "r4"]
+after_instruction = true
+[[midasm_hook]]
+address = 0x821E0F98
+name = "PartyRubyNameCompare"
+registers = ["cr6", "r4"]
+after_instruction = true
+[[midasm_hook]]
+address = 0x821E12A8
+name = "PartyRubyNameCompare"
+registers = ["cr6", "r4"]
+after_instruction = true
+[[midasm_hook]]
+address = 0x821E1770
+name = "PartyRubyNameCompare"
+registers = ["cr6", "r4"]
+after_instruction = true
+[[midasm_hook]]
+address = 0x821E1D94
+name = "PartyRubyNameCompare"
+registers = ["cr6", "r4"]
+after_instruction = true
+[[midasm_hook]]
+address = 0x821E23EC
+name = "PartyRubyNameCompare"
+registers = ["cr6", "r4"]
+after_instruction = true
+[[midasm_hook]]
+address = 0x821E2860
+name = "PartyRubyNameCompare"
+registers = ["cr6", "r4"]
+after_instruction = true
+[[midasm_hook]]
+address = 0x821E2BB4
+name = "PartyRubyNameCompare"
+registers = ["cr6", "r4"]
+after_instruction = true
+[[midasm_hook]]
+address = 0x821E2F6C
+name = "PartyRubyNameCompare"
+registers = ["cr6", "r4"]
+after_instruction = true
+[[midasm_hook]]
+address = 0x821DEEC8
+name = "PartyRubyNameSid"
+registers = ["r8"]
+after_instruction = true
+[[midasm_hook]]
+address = 0x821DF2CC
+name = "PartyRubyNameSid"
+registers = ["r9"]
+after_instruction = true
+[[midasm_hook]]
+address = 0x821DF618
+name = "PartyRubyNameSid"
+registers = ["r8"]
+after_instruction = true
+[[midasm_hook]]
+address = 0x821DFA14
+name = "PartyRubyNameSid"
+registers = ["r8"]
+after_instruction = true
+[[midasm_hook]]
+address = 0x821DFD60
+name = "PartyRubyNameSid"
+registers = ["r8"]
+after_instruction = true
+[[midasm_hook]]
+address = 0x821E014C
+name = "PartyRubyNameSid"
+registers = ["r8"]
+after_instruction = true
+[[midasm_hook]]
+address = 0x821E048C
+name = "PartyRubyNameSid"
+registers = ["r8"]
+after_instruction = true
+[[midasm_hook]]
+address = 0x821E0718
+name = "PartyRubyNameSid"
+registers = ["r9"]
+after_instruction = true
+[[midasm_hook]]
+address = 0x821E09E0
+name = "PartyRubyNameSid"
+registers = ["r8"]
+after_instruction = true
+[[midasm_hook]]
+address = 0x821E0C74
+name = "PartyRubyNameSid"
+registers = ["r8"]
+after_instruction = true
+[[midasm_hook]]
+address = 0x821E0FBC
+name = "PartyRubyNameSid"
+registers = ["r8"]
+after_instruction = true
+[[midasm_hook]]
+address = 0x821E12CC
+name = "PartyRubyNameSid"
+registers = ["r8"]
+after_instruction = true
+[[midasm_hook]]
+address = 0x821E1788
+name = "PartyRubyNameSid"
+registers = ["r10"]
+after_instruction = true
+[[midasm_hook]]
+address = 0x821E1DAC
+name = "PartyRubyNameSid"
+registers = ["r10"]
+after_instruction = true
+[[midasm_hook]]
+address = 0x821E2404
+name = "PartyRubyNameSid"
+registers = ["r10"]
+after_instruction = true
+[[midasm_hook]]
+address = 0x821E2878
+name = "PartyRubyNameSid"
+registers = ["r10"]
+after_instruction = true
+[[midasm_hook]]
+address = 0x821E2BC8
+name = "PartyRubyNameSid"
+registers = ["r10"]
+after_instruction = true
+[[midasm_hook]]
+address = 0x821E2F80
+name = "PartyRubyNameSid"
+registers = ["r10"]
+after_instruction = true
+
+# sub_821E1608's lower rows store the plain name with no ruby branch, in six
+# variants
+[[midasm_hook]]
+address = 0x821E1B5C
+name = "PartyPlainNameSid"
+registers = ["r10"]
+[[midasm_hook]]
+address = 0x821E2168
+name = "PartyPlainNameSid"
+registers = ["r10"]
+[[midasm_hook]]
+address = 0x821E31B0
+name = "PartyPlainNameSid"
+registers = ["r10"]
+[[midasm_hook]]
+address = 0x821E26EC
+name = "PartyPlainNameSid"
+registers = ["r10"]
+[[midasm_hook]]
+address = 0x821E2A38
+name = "PartyPlainNameSid"
+registers = ["r10"]
+[[midasm_hook]]
+address = 0x821E2DFC
+name = "PartyPlainNameSid"
+registers = ["r10"]
+
+# sub_822388D8, the camp swap, renames both panels in place: the ruby name for
+# 11 and 12, top row then lower rows
+[[midasm_hook]]
+address = 0x82238B2C
+name = "PartyRubyNameCompare"
+registers = ["cr6", "r29"]
+after_instruction = true
+[[midasm_hook]]
+address = 0x82238B68
+name = "PartyRubyNameSid"
+registers = ["r4"]
+after_instruction = true
+[[midasm_hook]]
+address = 0x82238E10
+name = "PartyRubyNameCompare"
+registers = ["cr6", "r29"]
+after_instruction = true
+[[midasm_hook]]
+address = 0x82238E4C
+name = "PartyRubyNameSid"
+registers = ["r4"]
+after_instruction = true
+# sub_82237A68, the one to three member swap: per half (second argument's
+# character, then the first's) the portrait switch and the ruby name
+[[midasm_hook]]
+address = 0x82237C58
+name = "PartySwapAsViola"
+registers = ["r18"]
+jump_address_on_true = 0x82237E0C
+[[midasm_hook]]
+address = 0x82237C60
+name = "PartySwapAsSalsa"
+registers = ["r18"]
+jump_address_on_true = 0x82237DE4
+[[midasm_hook]]
+address = 0x82237C64
+name = "PartyPanelAsJazz"
+registers = ["r18"]
+jump_address_on_true = 0x82237D20
+# Before each case's sub_821E8F58(r4 = image): CRS, SRN and costume art
+[[midasm_hook]]
+address = 0x82237C9C
+name = "PartySwapPortrait"
+registers = ["r18", "r4"]
+[[midasm_hook]]
+address = 0x82237D30
+name = "PartySwapPortrait"
+registers = ["r18", "r4"]
+[[midasm_hook]]
+address = 0x82237DF8
+name = "PartySwapPortrait"
+registers = ["r18", "r4"]
+[[midasm_hook]]
+address = 0x82237E1C
+name = "PartySwapPortrait"
+registers = ["r18", "r4"]
+[[midasm_hook]]
+address = 0x82237FE4
+name = "PartyRubyNameSid"
+registers = ["r4"]
+after_instruction = true
+[[midasm_hook]]
+address = 0x82238250
+name = "PartySwapAsViola"
+registers = ["r23"]
+jump_address_on_true = 0x822383DC
+[[midasm_hook]]
+address = 0x82238258
+name = "PartySwapAsSalsa"
+registers = ["r23"]
+jump_address_on_true = 0x822383BC
+[[midasm_hook]]
+address = 0x8223825C
+name = "PartyPanelAsJazz"
+registers = ["r23"]
+jump_address_on_true = 0x82238300
+[[midasm_hook]]
+address = 0x8223828C
+name = "PartySwapPortrait"
+registers = ["r23", "r4"]
+[[midasm_hook]]
+address = 0x82238308
+name = "PartySwapPortrait"
+registers = ["r23", "r4"]
+[[midasm_hook]]
+address = 0x822383C8
+name = "PartySwapPortrait"
+registers = ["r23", "r4"]
+[[midasm_hook]]
+address = 0x822383E4
+name = "PartySwapPortrait"
+registers = ["r23", "r4"]
+[[midasm_hook]]
+address = 0x82238588
+name = "PartyRubyNameSid"
+registers = ["r4"]
+after_instruction = true
+# sub_822391F8, the seven to nine member swap: top row as in sub_822388D8,
+# lower rows the plain name
+[[midasm_hook]]
+address = 0x82239438
+name = "PartyRubyNameCompare"
+registers = ["cr6", "r29"]
+after_instruction = true
+[[midasm_hook]]
+address = 0x82239474
+name = "PartyRubyNameSid"
+registers = ["r4"]
+after_instruction = true
+[[midasm_hook]]
+address = 0x8223967C
+name = "PartyPlainNameSid"
+registers = ["r4"]
+after_instruction = true
+# sub_822399A8, the ten member grid's swap: the plain name, top row then
+# lower rows
+[[midasm_hook]]
+address = 0x82239B70
+name = "PartyPlainNameSid"
+registers = ["r4"]
+after_instruction = true
+[[midasm_hook]]
+address = 0x82239D08
+name = "PartyPlainNameSid"
+registers = ["r4"]
+after_instruction = true
+
+# sub_82245638, a save row: the leader's name is the character id
+[[midasm_hook]]
+address = 0x82245724
+name = "PartyPlainNameSid"
+registers = ["r4"]
+# and the three faces come from a ten entry table
+[[midasm_hook]]
+address = 0x8224584C
+name = "PartySaveRowPortrait"
+registers = ["r11", "r4"]
+
+# Battle (party_battle.cpp): id gates, then the per character cases
+# sub_821A03D0: battle party load, pc%03d.bop
+[[midasm_hook]]
+address = 0x821A0528
+name = "PartyCompareIndexLogical"
+registers = ["cr6", "r11"]
+after_instruction = true
+# and the file number it formats: a modded character's own or its base's
+[[midasm_hook]]
+address = 0x821A053C
+name = "PartyBattleFile"
+registers = ["r6"]
+# sub_8218AA20: battle HUD members
+[[midasm_hook]]
+address = 0x8218AB30
+name = "PartyCompareIndexLogical"
+registers = ["cr6", "r4"]
+after_instruction = true
+# sub_821A9F68: per member battle controllers
+[[midasm_hook]]
+address = 0x821A9FB0
+name = "PartyCompareIndexLogical"
+registers = ["cr6", "r11"]
+after_instruction = true
+# sub_821BD0D0: battle voice bank, pc%03d.csf
+[[midasm_hook]]
+address = 0x821BD0F0
+name = "PartyCompareIndexLogical"
+registers = ["cr6", "r10"]
+after_instruction = true
+# and the bank number it formats, _usa then bare
+[[midasm_hook]]
+address = 0x821BD144
+name = "PartyVoiceFile"
+registers = ["r6"]
+[[midasm_hook]]
+address = 0x821BD184
+name = "PartyVoiceFile"
+registers = ["r6"]
+# sub_821C8878: the cast voice category table ends at the 360's last magic
+[[midasm_hook]]
+address = 0x821C88D4
+name = "PartyMagicVoiceCategory"
+registers = ["r6", "r9"]
+after_instruction = true
+# sub_821E7358: equipment status bits, without the wear bits of 11 and 12
+[[midasm_hook]]
+address = 0x821E7558
+name = "PartyEquipStatus"
+registers = ["r10"]
+[[midasm_hook]]
+address = 0x821E75CC
+name = "PartyEquipStatus"
+registers = ["r10"]
+# sub_821A2B38: battle model and its cloth chains
+[[midasm_hook]]
+address = 0x821A2C88
+name = "PartyBattleModel"
+registers = ["r11", "r4", "r28"]
+jump_address_on_true = 0x821A2DA4
+[[midasm_hook]]
+address = 0x821A3030
+name = "PartyBattleClothCharacter"
+registers = ["r11"]
+[[midasm_hook]]
+address = 0x821A303C
+name = "PartyBattleCloth"
+registers = ["r11", "r4"]
+jump_address_on_true = 0x821A319C
+# sub_82190028: per character hit motion set
+[[midasm_hook]]
+address = 0x82190028
+name = "PartyHitMotionCharacter"
+registers = ["r3"]
+# sub_821C91F0, sub_821C9E78: per character motion tables
+[[midasm_hook]]
+address = 0x821C92C0
+name = "PartyMotionBlendTable"
+registers = ["r11"]
+after_instruction = true
+[[midasm_hook]]
+address = 0x821C9ED8
+name = "PartyMotionStopTable"
+registers = ["r11"]
+after_instruction = true
+# sub_820C8378: drawn Z angle loaded from an undefined stack word
+[[midasm_hook]]
+address = 0x820C9040
+name = "PartyParticleDrawnZ"
+registers = ["r31", "f31"]
+# sub_820C9550: same undefined word, second load site
+[[midasm_hook]]
+address = 0x820C9BC0
+name = "PartyParticleDrawZ"
+registers = ["r31", "f0"]
+# sub_820C9550: effect particle draw, before it reads the emitter
+[[midasm_hook]]
+address = 0x820C9578
+name = "PartyEffectAngleGuard"
+registers = ["r31"]
+# sub_820DB398: battle HUD name
+[[midasm_hook]]
+address = 0x820DB630
+name = "PartyBattleNameSid"
+registers = ["r4"]
+after_instruction = true
+# sub_820DB398, sub_820DB8C0: battle HUD portrait group (character + 3)
+[[midasm_hook]]
+address = 0x820DB65C
+name = "PartyBattlePortraitGroup"
+registers = ["r11"]
+[[midasm_hook]]
+address = 0x820DB9E0
+name = "PartyBattlePortraitGroup"
+registers = ["r10"]
+[[midasm_hook]]
+address = 0x820DBAE4
+name = "PartyBattlePortraitGroup"
+registers = ["r11"]
+# sub_821E93B0, sub_821E8930: a modded slot casts its base's magic
+[[midasm_hook]]
+address = 0x821E940C
+name = "EquipmentMagicOwner"
+registers = ["r10", "r4"]
+after_instruction = true
+[[midasm_hook]]
+address = 0x821E9484
+name = "EquipmentMagicOrderRow"
+registers = ["r7"]
+after_instruction = true
+[[midasm_hook]]
+address = 0x821982EC
+name = "EquipmentLevelUpMagicOwner"
+registers = ["r3"]
+after_instruction = true
+[[midasm_hook]]
+address = 0x821E895C
+name = "EquipmentLevelUpMagicTwelve"
+registers = ["r10"]
+jump_address_on_true = 0x821E8960
+
+# sub_821FCAD8: weapon tab grouped by owner in ten buckets, regrouped twelve wide
+[[midasm_hook]]
+address = 0x821FCDB0
+name = "PartyWeaponTabByOwner"
+registers = ["r26", "r27", "r31"]
+jump_address_on_true = 0x821FD5A4
